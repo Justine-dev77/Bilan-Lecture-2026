@@ -1,0 +1,380 @@
+{
+  "books": [
+    {
+      "month": 1,
+      "title": "Les Somber Jann — Saison 1",
+      "author": "Cynthia Havendean",
+      "pages": 373,
+      "rating": 5,
+      "format": "Broché",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/81BXcRFoNqL._SL1500_.jpg"
+    },
+    {
+      "month": 1,
+      "title": "Borderline — Tome 2",
+      "author": "Joyce Kitten",
+      "pages": 384,
+      "rating": 4,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/716vGH6Tn9L._SL1500_.jpg"
+    },
+    {
+      "month": 2,
+      "title": "The Devil's Sons — Tome 2",
+      "author": "Chloé Wallerand",
+      "pages": 460,
+      "rating": 4.5,
+      "format": "Relié",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71ZhKivaWyL._SL1127_.jpg"
+    },
+    {
+      "month": 2,
+      "title": "The Never King",
+      "author": "Nikki St. Crowe",
+      "pages": 224,
+      "rating": 4.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81CFADyHsjL._SL1500_.jpg"
+    },
+    {
+      "month": 2,
+      "title": "The Dark One",
+      "author": "Nikki St. Crowe",
+      "pages": 253,
+      "rating": 4.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81qCMZ42TeL._SL1500_.jpg"
+    },
+    {
+      "month": 2,
+      "title": "Their Vicious Darling",
+      "author": "Nikki St. Crowe",
+      "pages": 268,
+      "rating": 4.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81sfQiXNByL._SL1500_.jpg"
+    },
+    {
+      "month": 3,
+      "title": "The Fae Princes",
+      "author": "Nikki St. Crowe",
+      "pages": 249,
+      "rating": 4,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81qcgClgiRL._SL1500_.jpg"
+    },
+    {
+      "month": 3,
+      "title": "Crie pour nous",
+      "author": "Molly Doyle",
+      "pages": 95,
+      "rating": 5,
+      "format": "Broché",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/81KKIkzgKGL._SL1500_.jpg"
+    },
+    {
+      "month": 3,
+      "title": "Psychotic",
+      "author": "Cynthia Havendean",
+      "pages": 503,
+      "rating": 5,
+      "format": "Relié",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/61LFNeOg-iL._SL1500_.jpg"
+    },
+    {
+      "month": 3,
+      "title": "The Devil's Sons — Tome 3",
+      "author": "Chloé Wallerand",
+      "pages": 454,
+      "rating": 5,
+      "format": "Relié",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/61Z2QO3oxNL._SL1131_.jpg"
+    },
+    {
+      "month": 4,
+      "title": "Slasher",
+      "author": "Cynthia Havendean",
+      "pages": 259,
+      "rating": 3.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71UuoJFpuJL._SL1500_.jpg"
+    },
+    {
+      "month": 4,
+      "title": "Maniac",
+      "author": "Cynthia Havendean",
+      "pages": 490,
+      "rating": 5,
+      "format": "Relié",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/61a7dk6zlpL._SL1500_.jpg"
+    },
+    {
+      "month": 4,
+      "title": "Dans l'ombre de Zachary — Tome 1",
+      "author": "Cynthia Havendean",
+      "pages": 133,
+      "rating": 4.5,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71ml4kVc8dS._SL1500_.jpg"
+    },
+    {
+      "month": 5,
+      "title": "The Devil's Sons — Tome 4",
+      "author": "Chloé Wallerand",
+      "pages": 490,
+      "rating": 3,
+      "format": "Relié",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71b5tNZYAsL._SL1131_.jpg"
+    },
+    {
+      "month": 6,
+      "title": "Where's Molly",
+      "author": "H.D. Carlton",
+      "pages": 381,
+      "rating": 3,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81eJI1M3q8L._SL1500_.jpg"
+    },
+    {
+      "month": 6,
+      "title": "Death's Obsession",
+      "author": "Avina St. Graves",
+      "pages": 221,
+      "rating": 4.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71cVEmtwqwL._SL1228_.jpg"
+    },
+    {
+      "month": 6,
+      "title": "Dévorer les ténèbres",
+      "author": "Nikki St. Crowe",
+      "pages": 224,
+      "rating": 3.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81YGySDQJEL._SL1500_.jpg"
+    },
+    {
+      "month": 6,
+      "title": "Romanov's Demon",
+      "author": "Morgann A. Amber",
+      "pages": 352,
+      "rating": 5,
+      "format": "Broché",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/816NK8LdWML._SL1500_.jpg"
+    },
+    {
+      "month": 6,
+      "title": "Dans l'ombre de Zachary — Tome 2",
+      "author": "Cynthia Havendean",
+      "pages": 153,
+      "rating": 4.5,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71c6pXAhxJS._SL1500_.jpg"
+    },
+    {
+      "month": 7,
+      "title": "Les Somber Jann — Saison 2",
+      "author": "Cynthia Havendean",
+      "pages": 416,
+      "rating": 5,
+      "format": "Broché",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/71-JObflc3S._SL1500_.jpg"
+    },
+    {
+      "month": 8,
+      "title": "Tempted by the Devil",
+      "author": "Michelle Heard",
+      "pages": 335,
+      "rating": 4,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71o5F0yjHXL._SL1500_.jpg"
+    },
+    {
+      "month": 8,
+      "title": "Dans l'ombre de Zachary — Tome 3",
+      "author": "Cynthia Havendean",
+      "pages": 137,
+      "rating": 4.5,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71iVZxZySFL._SL1500_.jpg"
+    },
+    {
+      "month": 8,
+      "title": "Dans l'ombre de Zachary — Tome 4",
+      "author": "Cynthia Havendean",
+      "pages": 154,
+      "rating": 4.5,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/61gOBPz25cL._SL1500_.jpg"
+    },
+    {
+      "month": 9,
+      "title": "Dante",
+      "author": "Sadie Kincaid",
+      "pages": 480,
+      "rating": 4,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71mq54Z-ScL._SL1500_.jpg"
+    },
+    {
+      "month": 9,
+      "title": "Obsession Cruelle",
+      "author": "J.L. Beck & C. Hallman",
+      "pages": 148,
+      "rating": 4,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/71lLrFfpLbL._SL1500_.jpg"
+    },
+    {
+      "month": 9,
+      "title": "Le Serment des ailes noires",
+      "author": "Liv Zander",
+      "pages": 334,
+      "rating": null,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81Kw+icI2AL._SL1500_.jpg",
+      "total": 432
+    },
+    {
+      "month": 10,
+      "title": "Hansel et Gretel",
+      "author": "Yves Godbout",
+      "pages": 255,
+      "rating": 4,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81wc3VUCpTL._SL1500_.jpg"
+    },
+    {
+      "month": 10,
+      "title": "Les Somber Jann — Saison 3",
+      "author": "Cynthia Havendean",
+      "pages": 362,
+      "rating": 5,
+      "format": "Broché",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/81hJuEzlqYL._SL1500_.jpg"
+    },
+    {
+      "month": 10,
+      "title": "Mindf*ck série — Le Risque",
+      "author": "S.T. ABBY",
+      "pages": 288,
+      "rating": 4.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81E5hm82sJL._SL1500_.jpg"
+    },
+    {
+      "month": 11,
+      "title": "La Corriveau",
+      "author": "Gabriel Thériault",
+      "pages": 204,
+      "rating": 3.5,
+      "format": "Ebook",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81hrJInh0vL._SL1500_.jpg"
+    },
+    {
+      "month": 11,
+      "title": "Mindf*ck série — Double Jeu",
+      "author": "S.T. ABBY",
+      "pages": 254,
+      "rating": 4.5,
+      "format": "Poche",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81pehAmmUqL._SL1500_.jpg"
+    },
+    {
+      "month": 11,
+      "title": "Anderson",
+      "author": "Nine Gorman",
+      "pages": 541,
+      "rating": 5,
+      "format": "Broché",
+      "favorite": true,
+      "cover": "https://m.media-amazon.com/images/I/81VCAH+FSNL._SL1500_.jpg"
+    },
+    {
+      "month": 12,
+      "title": "Mindf*ck série — L'Ange écarlate",
+      "author": "S.T. ABBY",
+      "pages": 320,
+      "rating": 4.5,
+      "format": "Poche",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81ADIBJ4etL._SL1500_.jpg"
+    },
+    {
+      "month": 12,
+      "title": "Bain de sang",
+      "author": "Molly Doyle",
+      "pages": 336,
+      "rating": 3,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81+iAc0wsDL._SL1500_.jpg"
+    },
+    {
+      "month": 12,
+      "title": "Brûle pour nous",
+      "author": "Molly Doyle",
+      "pages": 107,
+      "rating": 3.5,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81EmEHaj4xL._SL1500_.jpg"
+    },
+    {
+      "month": 12,
+      "title": "Winter Stalker",
+      "author": "Alta Hensley",
+      "pages": 389,
+      "rating": 2,
+      "format": "Broché",
+      "favorite": false,
+      "cover": "https://m.media-amazon.com/images/I/81-xrf80qdL._SL1500_.jpg"
+    }
+  ],
+  "current": [
+    {
+      "title": "Mindf*ck série — Tous les mensonges",
+      "author": "S.T. ABBY",
+      "pages": 320,
+      "detail": "Tome 4",
+      "cover": "https://m.media-amazon.com/images/I/81Jv72XKeUL._SL1500_.jpg"
+    },
+    {
+      "title": "L'Antre des Vipères",
+      "author": "K. A. Knight",
+      "pages": 602,
+      "cover": "https://m.media-amazon.com/images/I/71JUNskhPYL._SL1203_.jpg"
+    }
+  ]
+}
