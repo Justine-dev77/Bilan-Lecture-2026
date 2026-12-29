@@ -1,22 +1,115 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mon année de lecture 2026 : statistiques, coups de cœur et lectures mois par mois.">
-<title>Velvet · Bilan lecture 2026</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="Mon année de lecture 2026 : statistiques, coups de cœur et lectures mois par mois.">
+    <title>Velvet · Bilan lecture 2026</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top"><div class="shell nav"><a class="brand" href="#haut" aria-label="Retour en haut"><svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8c-5-4-10-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-3-1-8-1-13 3Zm0 0v20"/><path d="m22 11 2 3 2-3"/></svg><span>Velvet<small>Journal de lecture</small></span></a><nav class="links" aria-label="Navigation"><a href="#statistiques">Statistiques</a><a href="#coups-de-coeur">Coups de cœur</a><a href="#lectures">Lectures</a></nav><span class="date">Bilan au 29 décembre 2026</span></div></header>
+<header class="top">
+    <div class="shell nav"><a class="brand" href="#haut" aria-label="Retour en haut">
+        <svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M16 8c-5-4-10-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-3-1-8-1-13 3Zm0 0v20"/>
+            <path d="m22 11 2 3 2-3"/>
+        </svg>
+        <span>Velvet<small>Journal de lecture</small></span></a>
+        <nav class="links" aria-label="Navigation"><a href="#statistiques">Statistiques</a><a href="#coups-de-coeur">Coups
+            de cœur</a><a href="#lectures">Lectures</a></nav>
+        <span class="date">Bilan au 29 décembre 2026</span></div>
+</header>
 <main id="haut">
-<section class="hero"><div class="shell"><div><div class="eyebrow">Mon année littéraire · 2026</div><h1>Bilan <em>lecture.</em></h1><p class="lede">Ma première année complète de lectrice, entre univers sombres, belles découvertes et personnages inoubliables.</p></div><div class="hero-stats" id="hero-stats"></div></div></section>
-<div class="shell main">
-<section class="section" id="statistiques"><div class="section-head"><div><h2>Une année en chiffres</h2><p>Mes lectures terminées et mon rythme de lecture.</p></div></div><div class="stats" id="secondary"></div></section>
-<section class="section two" aria-label="Graphiques"><article class="panel"><div class="panel-head"><h3>Au fil des mois</h3><div class="seg" role="group" aria-label="Unité du graphique"><button id="mode-books" class="active" aria-pressed="true">Livres</button><button id="mode-pages" aria-pressed="false">Pages</button></div></div><div class="chart" id="chart"></div><p class="chart-note" id="chart-note"></p></article><article class="panel"><div class="panel-head"><h3>Mes notes</h3><span id="rating-avg"></span></div><div class="rating-bars" id="ratings"></div><p class="insight" id="insight"></p></article></section>
-<section class="section" id="coups-de-coeur"><div class="section-head"><div><h2>Mes coups de cœur</h2><p>Les histoires qui m'ont le plus marquée.</p></div><span class="eyebrow" id="fav-count"></span></div><div class="favorites" id="favorites"></div></section>
-<section class="section" id="lectures"><div class="section-head"><div><h2>Mes lectures, mois par mois</h2><p>Les titres, mes notes et le nombre de pages.</p></div></div><div class="controls"><input type="search" id="search" placeholder="Rechercher un livre…" aria-label="Rechercher un livre"><select id="month-filter" aria-label="Filtrer par mois"><option value="">Tous les mois</option></select><select id="rating-filter" aria-label="Filtrer par note"><option value="">Toutes les notes</option><option value="fav">Coups de cœur</option><option value="5">5/5</option><option value="4.5">4,5/5</option><option value="4">4/5</option><option value="3.5">3,5/5</option><option value="3">3/5</option><option value="2">2/5</option><option value="dnf">DNF</option></select><select id="format-filter" aria-label="Filtrer par format"><option value="">Tous les formats</option><option value="papier">Papier</option><option value="ebook">Ebook</option></select><button id="reset">Réinitialiser</button></div><p class="list-info" id="list-info" aria-live="polite"></p><div class="months" id="months"></div></section>
-<section class="section end-grid"><article class="panel"><h3>Mes petits records</h3><ul class="records" id="records"></ul></article><article class="panel"><h3>Encore en lecture</h3><div id="current-readings"></div><p class="method">Ces livres ne sont pas inclus dans le bilan des lectures terminées.</p></article></section>
-<p class="method">Méthode : les pages complètes de chaque livre terminé sont attribuées à son mois de fin de lecture. Les 334 pages du DNF sont incluses uniquement dans le total avec abandon. Les lectures en cours sont exclues des calculs. Bilan provisoire au 29 décembre 2026.</p>
-</div></main><footer class="footer"><div class="shell"><span>Velvet · Bilan lecture 2026</span><span>Bilan au 29 décembre 2026</span></div></footer>
+    <section class="hero">
+        <div class="shell">
+            <div>
+                <div class="eyebrow">Mon année littéraire · 2026</div>
+                <h1>Bilan <em>lecture.</em></h1>
+                <p class="lede">
+                    Une année à tourner les pages, à explorer les ténèbres,
+                    à vibrer pour des histoires et à m'attacher à des
+                    personnages que je n'oublierai pas.
+                </p>
+            </div>
+            <div class="hero-stats" id="hero-stats"></div>
+        </div>
+    </section>
+    <div class="shell main">
+        <section class="section" id="statistiques">
+            <div class="section-head">
+                <div><h2>Une année en chiffres</h2>
+                    <p>Mes lectures terminées et mon rythme de lecture.</p></div>
+            </div>
+            <div class="stats" id="secondary"></div>
+        </section>
+        <section class="section two" aria-label="Graphiques">
+            <article class="panel">
+                <div class="panel-head"><h3>Au fil des mois</h3>
+                    <div class="seg" role="group" aria-label="Unité du graphique">
+                        <button id="mode-books" class="active" aria-pressed="true">Livres</button>
+                        <button id="mode-pages" aria-pressed="false">Pages</button>
+                    </div>
+                </div>
+                <div class="chart" id="chart"></div>
+                <p class="chart-note" id="chart-note"></p></article>
+            <article class="panel">
+                <div class="panel-head"><h3>Mes notes</h3><span id="rating-avg"></span></div>
+                <div class="rating-bars" id="ratings"></div>
+                <p class="insight" id="insight"></p></article>
+        </section>
+        <section class="section" id="coups-de-coeur">
+            <div class="section-head">
+                <div><h2>Mes coups de cœur</h2>
+                    <p>Les histoires qui m'ont le plus marquée.</p></div>
+                <span class="eyebrow" id="fav-count"></span></div>
+            <div class="favorites" id="favorites"></div>
+        </section>
+        <section class="section" id="lectures">
+            <div class="section-head">
+                <div><h2>Mes lectures, mois par mois</h2>
+                    <p>Les titres, mes notes et le nombre de pages.</p></div>
+            </div>
+            <div class="controls"><input type="search" id="search" placeholder="Rechercher un livre…"
+                                         aria-label="Rechercher un livre"><select id="month-filter"
+                                                                                  aria-label="Filtrer par mois">
+                <option value="">Tous les mois</option>
+            </select><select id="rating-filter" aria-label="Filtrer par note">
+                <option value="">Toutes les notes</option>
+                <option value="fav">Coups de cœur</option>
+                <option value="5">5/5</option>
+                <option value="4.5">4,5/5</option>
+                <option value="4">4/5</option>
+                <option value="3.5">3,5/5</option>
+                <option value="3">3/5</option>
+                <option value="2">2/5</option>
+                <option value="dnf">DNF</option>
+            </select><select id="format-filter" aria-label="Filtrer par format">
+                <option value="">Tous les formats</option>
+                <option value="papier">Papier</option>
+                <option value="ebook">Ebook</option>
+            </select>
+                <button id="reset">Réinitialiser</button>
+            </div>
+            <p class="list-info" id="list-info" aria-live="polite"></p>
+            <div class="months" id="months"></div>
+        </section>
+        <section class="section end-grid">
+            <article class="panel"><h3>Mes petits records</h3>
+                <ul class="records" id="records"></ul>
+            </article>
+            <article class="panel"><h3>Encore en lecture</h3>
+                <div id="current-readings"></div>
+                <p class="method">Ces livres ne sont pas inclus dans le bilan des lectures terminées.</p></article>
+        </section>
+        <p class="method">Méthode : les pages complètes de chaque livre terminé sont attribuées à son mois de fin de
+            lecture. Les 334 pages du DNF sont incluses uniquement dans le total avec abandon. Les lectures en cours
+            sont exclues des calculs. Bilan provisoire au 29 décembre 2026.</p>
+    </div>
+</main>
+<footer class="footer">
+    <div class="shell"><span>Velvet · Bilan lecture 2026</span><span>Bilan au 29 décembre 2026</span></div>
+</footer>
 <script src="js/script.js"></script>
-</body></html>
+</body>
+</html>

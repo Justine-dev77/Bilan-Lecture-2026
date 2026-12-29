@@ -1,3 +1,7 @@
+/* Velvet — Bilan lecture 2026
+   Polices Google Fonts chargées directement depuis ce fichier. */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@1&family=Nothing+You+Could+Do&family=Nunito:wght@400;500;600;700;800&display=swap');
+
 :root {
   color-scheme:dark;
   --bg:#141116;
@@ -10,7 +14,11 @@
   --deep:#98546f;
   --gold:#e5bc9b;
   --green:#a6c5a9;
-  --serif:Georgia,'Times New Roman',serif
+  --serif:Georgia,'Times New Roman',serif;
+  --font-title:'Great Vibes',cursive;
+  --font-subtitle:'Nothing You Could Do',cursive;
+  --font-body:'Nunito',sans-serif;
+  --font-intro:'Lora',serif
 }
 
 * {
@@ -26,7 +34,7 @@ body {
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+  font:16px/1.6 var(--font-body)
 }
 
 button,input,select {
@@ -87,8 +95,8 @@ button:hover {
   display:flex;
   align-items:center;
   gap:11px;
-  font-family:var(--serif);
-  font-size:23px;
+  font-family:var(--font-title);
+  font-size:36px;
   letter-spacing:-.4px
 }
 
@@ -97,7 +105,7 @@ button:hover {
 }
 
 .brand small {
-  font:12px system-ui;
+  font:12px var(--font-body);
   color:var(--muted);
   letter-spacing:1.6px;
   text-transform:uppercase;
@@ -145,21 +153,29 @@ button:hover {
 }
 
 .hero h1 {
-  font:normal clamp(48px,6.8vw,95px)/.98 var(--serif);
-  letter-spacing:-3px;
-  margin:17px 0 22px
+  font:normal 700 clamp(48px,5.5vw,72px)/1.2 var(--font-subtitle);
+  letter-spacing:0;
+  text-align:center;
+  margin:17px auto 22px
 }
 
 .hero h1 em {
   display:block;
   color:var(--pink);
-  font-weight:normal
+  font-weight:inherit;
+  font-style:normal
+}
+
+.hero .eyebrow {
+  text-align:center
 }
 
 .lede {
   color:#d1c0c9;
-  max-width:530px;
-  font-size:17px
+  max-width:550px;
+  font:italic 400 18px/1.8 var(--font-intro);
+  text-align:center;
+  margin:24px auto 0
 }
 
 .hero-stats {
@@ -183,7 +199,7 @@ button:hover {
 }
 
 .hero-stat strong {
-  font:normal clamp(28px,4.1vw,52px)/1.1 var(--serif);
+  font:700 clamp(28px,4.1vw,52px)/1.1 var(--font-body);
   color:var(--pink);
   font-variant-numeric:tabular-nums
 }
@@ -212,7 +228,7 @@ button:hover {
 }
 
 .section-head h2 {
-  font:normal 32px/1.15 var(--serif);
+  font:400 32px/1.3 var(--font-subtitle);
   margin:0
 }
 
@@ -242,7 +258,7 @@ button:hover {
 }
 
 .mini strong {
-  font:normal 30px/1.1 var(--serif);
+  font:700 30px/1.1 var(--font-body);
   display:block
 }
 
@@ -272,7 +288,7 @@ button:hover {
 
 .panel h3 {
   margin:0;
-  font:normal 24px/1.15 var(--serif)
+  font:400 25px/1.3 var(--font-subtitle)
 }
 
 .panel-head {
@@ -449,7 +465,7 @@ button:hover {
 
 .fav h3 {
   margin:0;
-  font:normal 19px/1.25 var(--serif);
+  font:700 16px/1.25 var(--font-body);
   padding-right:7px;
   flex:1
 }
@@ -529,7 +545,7 @@ button:hover {
 }
 
 .month-header h3 {
-  font:normal 24px/1.1 var(--serif);
+  font:400 25px/1.3 var(--font-subtitle);
   margin:0
 }
 
@@ -553,8 +569,8 @@ button:hover {
 }
 
 .book-title {
-  font-weight:600;
-  font-size:15px;
+  font-weight:700;
+  font-size:16px;
   line-height:1.35
 }
 
@@ -709,7 +725,7 @@ button:hover {
     padding:12px 0
   }
   .brand {
-    font-size:21px
+    font-size:30px
   }
   .links {
     gap:15px;
@@ -723,12 +739,12 @@ button:hover {
     gap:22px
   }
   .hero h1 {
-    font-size:58px;
-    letter-spacing:-2px;
-    margin:12px 0 16px
+    font-size:48px;
+    letter-spacing:0;
+    margin:12px auto 16px
   }
   .lede {
-    font-size:15px
+    font-size:16px
   }
   .hero-stat {
     min-height:96px
@@ -746,7 +762,7 @@ button:hover {
     margin-bottom:38px
   }
   .section-head h2 {
-    font-size:27px
+    font-size:26px
   }
   .stats {
     gap:8px
@@ -760,8 +776,9 @@ button:hover {
   .panel {
     padding:16px
   }
-  .panel h3 {
-    font-size:21px
+  .panel h3,
+  .month-header h3 {
+    font-size:23px
   }
   .panel-head {
     gap:5px
@@ -790,7 +807,7 @@ button:hover {
     min-height:133px
   }
   .fav h3 {
-    font-size:17px
+    font-size:16px
   }
   .months,.end-grid {
     grid-template-columns:1fr
@@ -994,4 +1011,9 @@ button:hover {
 #current-readings {
   display: contents;
 }
-
+/* Centrage des cartes de statistiques */
+.hero-stat,
+.mini {
+  text-align: center;
+  align-items: center;
+}
