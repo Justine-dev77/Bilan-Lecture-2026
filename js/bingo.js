@@ -1,0 +1,259 @@
+'use strict';
+
+(() => {
+    const YEAR = 2026;
+    const STORAGE_KEY = 'velvet-reading-bingo-2026-v1';
+    const CASES = [
+        ['coup-de-coeur', 'Un coup de cœur'],
+        ['book-boyfriend', 'Un book boyfriend inoubliable'],
+        ['pleurer', 'Un livre qui m’a fait pleurer'],
+        ['stalker', 'Un stalker'],
+        ['masques', 'Des hommes masqués'],
+        ['saga', 'Une saga terminée'],
+        ['deteste', 'Un livre que j’ai détesté'],
+        ['500-pages', 'Plus de 500 pages', 'long'],
+        ['decouverte', 'Une découverte d’auteur'],
+        ['relire', 'Un livre à relire'],
+        ['fin', 'Une fin inattendue'],
+        ['interdite', 'Une romance interdite'],
+        ['morally-black', 'Un personnage moralement noir'],
+        ['rapide', 'Un livre dévoré rapidement'],
+        ['mafia', 'Un univers mafieux'],
+        ['deception', 'Une déception littéraire'],
+        ['why-choose', 'Un Why Choose'],
+        ['couverture', 'Une couverture sublime'],
+        ['bouleversee', 'Un livre qui m’a bouleversée'],
+        ['auteur', 'Un auteur favori'],
+        ['spicy', 'Un livre très spicy'],
+        ['serial-killer', 'Un tueur en série'],
+        ['dnf', 'Un livre abandonné', 'dnf'],
+        ['surprise', 'Une belle surprise'],
+        ['meilleure', 'Ma meilleure lecture de l’année']
+    ].map(([id, label, filter]) => ({id, label, filter}));
+    const normalize = value => String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const make = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    };
+    const allowed = (cell, book) => {
+        if (cell.filter === 'dnf') return book.rating === null;
+        if (cell.filter === 'long') return book.rating !== null && book.pages > 500;
+        return book.rating !== null;
+    };
+    const safeCover = value => {
+        if (!value) return null;
+        try {
+            const url = new URL(value, document.baseURI);
+            return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+        } catch { return null; }
+    };
+    const makeCover = book => {
+        const cover = make('span', 'bingo-stamp');
+        cover.append(make('span', '', book.title));
+        const source = safeCover(book.cover);
+        if (source) {
+            const img = make('img');
+            img.alt = 'Couverture de ' + book.title;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.referrerPolicy = 'no-referrer';
+            img.addEventListener('error', () => img.remove(), {once:true});
+            img.src = source;
+            cover.append(img);
+        }
+        return cover;
+    };
+    function download(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = make('a');
+        link.href = url; link.download = filename;
+        document.body.append(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function loadCover(url) {
+        return new Promise(resolve => {
+            if (!url) return resolve(null);
+            const img = new Image();
+            let settled = false;
+            const finish = value => { if (!settled) { settled = true; clearTimeout(timer); resolve(value); } };
+            const timer = setTimeout(() => finish(null), 8000);
+            img.crossOrigin = 'anonymous';
+            img.referrerPolicy = 'no-referrer';
+            img.onload = () => finish(img);
+            img.onerror = () => finish(null);
+            img.src = url;
+        });
+    }
+    // Export sans dépendance : les couvertures doivent autoriser leur lecture par Canvas.
+    async function exportPoster(assigned) {
+        const unique = [...new Set(Object.values(assigned).map(b => safeCover(b.cover)).filter(Boolean))];
+        const fetched = new Map(await Promise.all(unique.map(async url => [url, await loadCover(url)])));
+        const canvas = make('canvas');
+        canvas.width = 1448; canvas.height = 2048;
+        const c = canvas.getContext('2d');
+        if (!c) throw Error('Canvas indisponible');
+        const W = canvas.width, H = canvas.height, ink = '#2c2525', wine = '#702239', paper = '#faf6ef';
+        const rect = (x,y,w,h,r,fill,stroke,line=1) => {
+            c.beginPath(); c.roundRect(x,y,w,h,r);
+            if (fill) { c.fillStyle=fill; c.fill(); }
+            if (stroke) { c.strokeStyle=stroke; c.lineWidth=line; c.stroke(); }
+        };
+        function text(str,x,y,size,color=ink,font='Georgia',weight='400') {
+            c.font=weight+' '+size+'px '+font; c.fillStyle=color; c.textAlign='center'; c.textBaseline='middle'; c.fillText(str,x,y);
+        }
+        function lines(str,width,size,font='Georgia',weight='700',max=4) {
+            c.font=weight+' '+size+'px '+font;
+            const result=[]; let current='';
+            for(const word of str.split(/\s+/)) {
+                if(current && c.measureText(current+' '+word).width>width){result.push(current);current=word;}
+                else current=(current?current+' ':'')+word;
+            }
+            if(current) result.push(current);
+            if(result.length>max){result.length=max;let last=result[max-1];while(c.measureText(last+'…').width>width&&last.length)last=last.slice(0,-1);result[max-1]=last+'…';}
+            return result;
+        }
+        const textBlock=(ls,x,y,size,step,color,font='Georgia',weight='700')=>ls.forEach((s,i)=>text(s,x,y+i*step,size,color,font,weight));
+        c.fillStyle=paper; c.fillRect(0,0,W,H);
+        rect(38,38,W-76,H-76,35,null,wine,3);rect(51,51,W-102,H-102,28,null,'#b995a0',1.8);
+        text('D É F I   L E C T U R E   ·   2 0 2 6',W/2,135,27,wine,'Arial','600');
+        text('My Reading',W/2,240,100,ink,'Georgia','700');
+        text('BINGO',W/2,345,65,wine,'Georgia','700');
+        text('♥',W/2,420,38,wine);
+        c.strokeStyle='#b995a0';c.lineWidth=2;c.beginPath();c.moveTo(420,420);c.lineTo(675,420);c.moveTo(773,420);c.lineTo(1028,420);c.stroke();
+        const x0=98,y0=480,w=242,h=242,gap=10;
+        let unavailable=0;
+        CASES.forEach((cell,i)=>{
+            const x=x0+(i%5)*(w+gap), y=y0+Math.floor(i/5)*(h+gap), dark=i===12;
+            const color=dark?'#fff9f4':ink, book=assigned[cell.id];
+            rect(x,y,w,h,10,dark?wine:i%2?'#faf0ec':'#f0e2e4','#b995a0',2);
+            if(book){
+                const pic=fetched.get(safeCover(book.cover)), maxW=106,maxH=137;
+                if(pic && pic.naturalWidth && pic.naturalHeight){
+                    const scale=Math.min(maxW/pic.naturalWidth,maxH/pic.naturalHeight), iw=pic.naturalWidth*scale,ih=pic.naturalHeight*scale;
+                    c.drawImage(pic,x+w/2-iw/2,y+8+(maxH-ih)/2,iw,ih);
+                }else {
+                    unavailable++;
+                    rect(x+w/2-maxW/2,y+8,maxW,maxH,5,'#e2cbd0');
+                    const title=lines(book.title,maxW-12,14,'Arial','700',6);
+                    textBlock(title,x+w/2,y+8+maxH/2-(title.length-1)*8,14,16,wine,'Arial');
+                }
+                const lab=lines(cell.label,w-22,22,'Georgia','700',3);
+                textBlock(lab,x+w/2,y+151,22,23,color);
+                // The challenge remains fully legible; a title is also embedded in the cover or fallback.
+            }else{
+                const lab=lines(cell.label,w-32,29,'Georgia','700',4);
+                textBlock(lab,x+w/2,y+h/2-(lab.length-1)*17,29,34,color);
+            }
+            rect(x+w-28,y+h-28,19,19,4,book?(dark?paper:wine):null,dark?paper:wine,1.8);
+            if(book) text('✓',x+w-18.5,y+h-18.3,17,dark?wine:paper,'Arial','700');
+        });
+        text('365 jours de découvertes et d’obsessions littéraires',W/2,1800,26,'#775c66','Arial');
+        text('Mes cases validées : '+Object.keys(assigned).length+' / 25',W/2,1857,35,wine,'Georgia','700');
+        text('Justine’s Reading Memories · 2026',W/2,1950,26,'#775c66','Georgia');
+        const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Impossible de créer le PNG.')),'image/png'));
+        download(blob,'My-Reading-Bingo-2026.png');
+        return unavailable;
+    }
+
+    window.initReadingBingo = async function(books) {
+        const $=id=>document.getElementById(id);
+        const byTitle = new Map(books.map(b=>[b.title,b]));
+        const grid=$('bingo-grid'), dialog=$('bingo-picker'), query=$('bingo-search'), message=$('bingo-message');
+        if(!grid || !dialog) return;
+        function validate(raw) {
+            const out={};
+            if(!raw || raw.year!==YEAR || !raw.assignments || typeof raw.assignments!=='object')return out;
+            for(const cell of CASES){
+                const title=raw.assignments[cell.id], book=byTitle.get(title);
+                if(book && allowed(cell,book))out[cell.id]=title;
+            }
+            return out;
+        }
+        let published={};
+        try {
+            const response=await fetch('./data/bingo.json',{cache:'no-cache'});
+            if(response.ok) published=validate(await response.json());
+        } catch { /* The bingo can start empty even without a config. */ }
+        let assignments={...published};
+        try {
+            const raw=localStorage.getItem(STORAGE_KEY);
+            if(raw){const parsed=JSON.parse(raw);if(parsed?.year===YEAR)assignments=validate(parsed);}
+        } catch { message.textContent='Sauvegarde locale indisponible. Exporte tes choix pour les conserver.'; }
+        let active=null, trigger=null;
+        const payload=()=>({year:YEAR,assignments:{...assignments}});
+        function persist() {
+            try {localStorage.setItem(STORAGE_KEY,JSON.stringify(payload()));}
+            catch {message.textContent='Le navigateur n’a pas pu sauvegarder tes choix. Exporte le JSON pour les conserver.';}
+        }
+        function draw() {
+            const count=Object.keys(assignments).length;
+            $('bingo-progress').textContent=count+' / 25 cases validées';
+            $('bingo-board-count').textContent='Mes cases validées : '+count+' / 25';
+            grid.replaceChildren(...CASES.map(cell=>{
+                const b=byTitle.get(assignments[cell.id]);
+                const btn=make('button','bingo-cell'+(b?' is-filled':''));
+                btn.type='button';btn.dataset.cell=cell.id;
+                btn.setAttribute('aria-label',cell.label+(b?' — '+b.title+' — modifier':' — choisir un livre'));
+                if(b) btn.append(makeCover(b));
+                btn.append(make('span','bingo-label',cell.label));
+                if(b)btn.append(make('span','bingo-book-name',b.title));
+                const check=make('span','bingo-tick',b?'✓':'');
+                check.setAttribute('aria-hidden','true'); btn.append(check);
+                btn.addEventListener('click',()=>open(cell,btn));
+                return btn;
+            }));
+        }
+        function options() {
+            if(!active)return;
+            const q=normalize(query.value.trim());
+            const list=books.filter(b=>allowed(active,b)&&normalize(b.title+' '+(b.author||'')).includes(q))
+                .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
+            $('bingo-options').replaceChildren(...list.map(b=>{
+                const btn=make('button','bingo-option');btn.type='button';
+                btn.setAttribute('aria-pressed',String(assignments[active.id]===b.title));
+                const copy=make('span','bingo-option-content');
+                copy.append(make('b','',b.title),make('small','',(b.author||'')+' · '+b.pages+' p. · '+(b.rating===null?'DNF':b.rating+'/5')+(b.favorite?' ♥':'')));
+                btn.append(makeCover(b),copy);
+                btn.addEventListener('click',()=>{
+                    assignments[active.id]=b.title;persist();dialog.close();draw();focusCell();
+                });
+                return btn;
+            }));
+            if(!list.length)$('bingo-options').append(make('p','bingo-picker-note','Aucune lecture correspondante.'));
+        }
+        function focusCell(){
+            if(active)grid.querySelector('[data-cell="'+active.id+'"]')?.focus({preventScroll:true});
+        }
+        function open(cell,btn) {
+            active=cell;trigger=btn;query.value='';
+            $('bingo-picker-title').textContent=cell.label;
+            $('bingo-remove').disabled=!assignments[cell.id];
+            $('bingo-picker-note').textContent=cell.filter==='dnf'?'Seuls les livres abandonnés sont proposés.':cell.filter==='long'?'Seuls les livres terminés de plus de 500 pages sont proposés.':'Choisis parmi tes livres terminés en 2026.';
+            options();dialog.showModal();query.focus();
+        }
+        query.addEventListener('input',options);
+        $('bingo-close').addEventListener('click',()=>dialog.close());
+        dialog.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true});});
+        $('bingo-remove').addEventListener('click',()=>{
+            if(!active)return;
+            delete assignments[active.id];persist();dialog.close();draw();focusCell();
+        });
+        $('bingo-save').addEventListener('click',()=>{
+            download(new Blob([JSON.stringify(payload(),null,2)+'\n'],{type:'application/json'}),'bingo.json');
+            message.textContent='Choix exportés. Pour les publier sur ton site Git, remplace data/bingo.json par ce fichier.';
+        });
+        $('bingo-print').addEventListener('click',()=>window.print());
+        $('bingo-export').addEventListener('click',async()=>{
+            const button=$('bingo-export');button.disabled=true;message.textContent='Préparation de ton bingo…';
+            try {
+                const snapshot=Object.fromEntries(Object.entries(assignments).map(([id,title])=>[id,byTitle.get(title)]));
+                const missing=await exportPoster(snapshot);
+                message.textContent=missing?('Image créée. '+missing+' couverture(s) distante(s) non exportable(s) : elles ont été remplacées par leur titre. Pour conserver leur rendu à l’écran, utilise Imprimer / PDF.'):'Ton bingo est prêt !';
+            }catch(err){console.error(err);message.textContent='Export PNG impossible. Essaie Imprimer / PDF.';}
+            finally{button.disabled=false;}
+        });
+        draw();
+    };
+})();

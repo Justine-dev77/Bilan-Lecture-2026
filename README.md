@@ -33,3 +33,23 @@ Copier le contenu de cette archive à la racine du dépôt local, remplacer l'an
 faire un commit puis un push. GitHub Pages servira les fichiers sans compilation.
 Ne pas ajouter l'export complet de Velvet Library : seules les données de ce bilan
 sont nécessaires.
+
+## My Reading Bingo 2026
+
+Le bingo de 25 cases est indépendant : `css/bingo.css`, `js/bingo.js` et
+`data/bingo.json`. Les couvertures sont réutilisées depuis `data/books.json`.
+Clique sur une case puis sélectionne une lecture. Les livres terminés sont
+proposés, sauf la case DNF (livres abandonnés) ; la case 500 pages filtre les
+livres de plus de 500 pages. Un livre peut remplir plusieurs cases.
+
+Les choix sont sauvegardés automatiquement dans le stockage local du navigateur.
+Pour afficher **le bingo rempli à tous les visiteurs**, clique sur « Exporter mes
+choix JSON », remplace `data/bingo.json` par le fichier téléchargé, puis commit
+et push. Les choix locaux de chaque navigateur ont priorité sur la version
+publiée.
+
+Le bouton « Télécharger l’image » crée un PNG de 1448 × 2048 px. Les images
+distantes qui n'autorisent pas l'export Canvas sont remplacées par le titre
+du livre : le site affiche un avertissement le cas échéant.
+« Imprimer / PDF » permet d'imprimer uniquement le bingo, avec les couvertures
+affichées dans le navigateur (activer les graphiques d'arrière-plan si besoin).

@@ -7,6 +7,7 @@
           content="Mon année de lecture 2026 : statistiques, coups de cœur et lectures mois par mois.">
     <title>Velvet · Bilan lecture 2026</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bingo.css">
 </head>
 <body>
 <header class="top">
@@ -17,7 +18,7 @@
         </svg>
         <span>Velvet<small>Journal de lecture</small></span></a>
         <nav class="links" aria-label="Navigation"><a href="#statistiques">Statistiques</a><a href="#coups-de-coeur">Coups
-            de cœur</a><a href="#lectures">Lectures</a></nav>
+            de cœur</a><a href="#lectures">Lectures</a><a href="#bingo">Bingo</a></nav>
         <span class="date">Bilan au 29 décembre 2026</span></div>
 </header>
 <main id="haut">
@@ -102,6 +103,50 @@
                 <div id="current-readings"></div>
                 <p class="method">Ces livres ne sont pas inclus dans le bilan des lectures terminées.</p></article>
         </section>
+        <section class="section" id="bingo" aria-labelledby="bingo-heading">
+            <div class="section-head">
+                <div><h2 id="bingo-heading">My Reading Bingo 2026</h2>
+                    <p>Un souvenir de mon année de lecture, une couverture à la fois.</p></div>
+            </div>
+            <div class="bingo-toolbar">
+                <span id="bingo-progress" aria-live="polite">0 / 25 cases validées</span>
+                <div class="bingo-actions">
+                    <button type="button" class="bingo-btn" id="bingo-export">Télécharger l’image</button>
+                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-print">Imprimer / PDF</button>
+                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-save">Exporter mes choix JSON</button>
+                </div>
+            </div>
+            <p class="bingo-hint">Clique sur une case pour choisir le livre qui l'illustre. Un même livre peut être utilisé plusieurs fois.</p>
+            <p id="bingo-message" class="bingo-message" role="status"></p>
+            <div class="bingo-scroll" tabindex="0" aria-label="Grille de bingo, défilement horizontal si nécessaire">
+                <article class="bingo-board" id="bingo-board" aria-label="My Reading Bingo 2026">
+                    <header class="bingo-header">
+                        <p>DÉFI LECTURE · 2026</p>
+                        <h3>My Reading <span>BINGO</span></h3>
+                        <div class="bingo-ornament" aria-hidden="true"><span></span>♥<span></span></div>
+                    </header>
+                    <div class="bingo-grid" id="bingo-grid"></div>
+                    <footer class="bingo-footer">
+                        <p>365 jours de découvertes et d’obsessions littéraires</p>
+                        <strong id="bingo-board-count">Mes cases validées : 0 / 25</strong>
+                        <small>Justine’s Reading Memories · 2026</small>
+                    </footer>
+                </article>
+            </div>
+            <dialog id="bingo-picker" class="bingo-dialog" aria-labelledby="bingo-picker-title">
+                <div class="bingo-dialog-head">
+                    <div><p class="bingo-dialog-kicker">Choisir un livre</p><h3 id="bingo-picker-title"></h3></div>
+                    <button type="button" id="bingo-close" class="bingo-close" aria-label="Fermer">×</button>
+                </div>
+                <label for="bingo-search" class="bingo-search-label">Rechercher parmi mes lectures 2026</label>
+                <input type="search" id="bingo-search" placeholder="Titre ou auteur…" autocomplete="off">
+                <p id="bingo-picker-note" class="bingo-picker-note"></p>
+                <div id="bingo-options" class="bingo-options"></div>
+                <div class="bingo-dialog-footer">
+                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-remove">Retirer le livre de cette case</button>
+                </div>
+            </dialog>
+        </section>
         <p class="method">Méthode : les pages complètes de chaque livre terminé sont attribuées à son mois de fin de
             lecture. Les 334 pages du DNF sont incluses uniquement dans le total avec abandon. Les lectures en cours
             sont exclues des calculs. Bilan provisoire au 29 décembre 2026.</p>
@@ -110,6 +155,7 @@
 <footer class="footer">
     <div class="shell"><span>Velvet · Bilan lecture 2026</span><span>Bilan au 29 décembre 2026</span></div>
 </footer>
+<script src="js/bingo.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

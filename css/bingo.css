@@ -1,0 +1,550 @@
+/* Bingo 2026 — indépendant de la feuille de style générale. */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+#bingo {
+    --bingo-paper: #faf6ef;
+    --bingo-ink: #2c2525;
+    --bingo-wine: #702239;
+    --bingo-line: #b995a0;
+    --bingo-blush: #f0e2e4;
+    --bingo-light: #faf0ec;
+}
+
+.bingo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#bingo-progress {
+    font-weight: 800;
+    color: var(--pink);
+    font-variant-numeric: tabular-nums;
+}
+
+.bingo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bingo-btn {
+    border: 1px solid var(--pink);
+    background: var(--pink);
+    color: #2c1822;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 40px;
+}
+
+.bingo-btn.bingo-secondary {
+    background: var(--panel);
+    color: var(--pink);
+    border-color: var(--border);
+}
+
+.bingo-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.bingo-hint, .bingo-message {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 9px 0;
+}
+
+.bingo-message:empty {
+    display: none;
+}
+
+.bingo-scroll {
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+}
+
+.bingo-board {
+    color-scheme: light;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 630px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 47px);
+    background: var(--bingo-paper);
+    color: var(--bingo-ink);
+    border: 5px double var(--bingo-wine);
+    border-radius: 19px;
+    box-shadow: 0 10px 35px #0003;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.bingo-header {
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+.bingo-header p {
+    color: var(--bingo-wine);
+    letter-spacing: 4px;
+    font: 600 13px/1.5 var(--font-body);
+    margin: 0 0 10px;
+}
+
+.bingo-header h3 {
+    font: 700 clamp(38px, 5vw, 57px)/1.12 Georgia, serif;
+    letter-spacing: -1.5px;
+    margin: 0;
+}
+
+.bingo-header h3 span {
+    display: block;
+    font-size: .66em;
+    color: var(--bingo-wine);
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.bingo-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--bingo-wine);
+    font-size: 24px;
+    margin: 12px auto 0;
+}
+
+.bingo-ornament span {
+    height: 1px;
+    width: 20%;
+    background: var(--bingo-line);
+}
+
+.bingo-grid {
+    display: grid;
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.bingo-cell {
+    position: relative;
+    border: 1px solid var(--bingo-line);
+    background: var(--bingo-blush);
+    border-radius: 8px;
+    color: var(--bingo-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 205px;
+    aspect-ratio: .88;
+    padding: 9px 6px 16px;
+    font: 700 clamp(12px, 1.36vw, 17px)/1.17 Georgia, serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.bingo-cell:nth-child(even) {
+    background: var(--bingo-light);
+}
+
+.bingo-cell:nth-child(13) {
+    background: var(--bingo-wine);
+    color: #fff9f4;
+    border-color: var(--bingo-wine);
+}
+
+.bingo-cell:hover {
+    filter: none;
+    outline: 2px solid var(--bingo-wine);
+    outline-offset: -2px;
+}
+
+.bingo-cell:focus-visible {
+    outline: 3px solid #d88cad;
+    outline-offset: 2px;
+}
+
+.bingo-cell .bingo-label {
+    display: block;
+    overflow-wrap: break-word;
+}
+
+.bingo-cell .bingo-tick {
+    position: absolute;
+    bottom: 5px;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 12px;
+}
+
+.bingo-cell.is-filled .bingo-tick {
+    background: var(--bingo-wine);
+    color: #fff;
+    border-color: var(--bingo-wine);
+}
+
+.bingo-cell.is-filled:nth-child(13) .bingo-tick {
+    background: #fff9f4;
+    color: var(--bingo-wine);
+}
+
+.bingo-cell.is-filled {
+    justify-content: center;
+    padding-top: 7px;
+}
+
+.bingo-cell.is-filled .bingo-label {
+    font-size: clamp(11px, 1.1vw, 14px);
+}
+
+.bingo-stamp {
+    display: grid;
+    place-items: center;
+    width: 64%;
+    max-width: 94px;
+    height: 90px;
+    border-radius: 4px;
+    background: #e2cbd0;
+    box-shadow: 0 3px 7px #3a172642;
+    overflow: hidden;
+    position: relative;
+    font: 700 11px/1.15 var(--font-body);
+    color: #6d3448;
+}
+
+.bingo-stamp img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #e2cbd0;
+}
+
+.bingo-stamp span {
+    padding: 5px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.bingo-cell .bingo-book-name {
+    display: block;
+    color: inherit;
+    font: 600 10px/1.15 var(--font-body);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.bingo-footer {
+    text-align: center;
+    margin: 25px 0 0;
+    color: var(--bingo-wine);
+}
+
+.bingo-footer p {
+    font: 14px/1.4 var(--font-body);
+    color: #775c66;
+    margin: 0 0 8px;
+}
+
+.bingo-footer strong {
+    font: 700 19px/1.5 Georgia, serif;
+}
+
+.bingo-footer small {
+    display: block;
+    margin-top: 22px;
+    color: #775c66;
+    font: italic 13px Georgia, serif;
+}
+
+.bingo-dialog {
+    box-sizing: border-box;
+    width: min(660px, calc(100vw - 24px));
+    max-height: 85dvh;
+    border: 1px solid #5b3e50;
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 22px;
+    overflow: auto;
+}
+
+.bingo-dialog::backdrop {
+    background: #100b15b8;
+    backdrop-filter: blur(4px);
+}
+
+.bingo-dialog-head {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.bingo-dialog-head h3 {
+    margin: 0;
+    font: 400 25px/1.3 var(--font-subtitle);
+}
+
+.bingo-dialog-kicker {
+    color: var(--pink);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 5px;
+}
+
+.bingo-close {
+    color: var(--ink);
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.bingo-search-label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+#bingo-search {
+    width: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 9px;
+}
+
+.bingo-picker-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.bingo-options {
+    display: grid;
+    gap: 7px;
+    max-height: 46dvh;
+    overflow-y: auto;
+    padding: 3px;
+}
+
+.bingo-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: var(--panel2);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px;
+}
+
+.bingo-option[aria-pressed=true] {
+    border-color: var(--pink);
+}
+
+.bingo-option .bingo-stamp {
+    width: 44px;
+    height: 65px;
+    flex: none;
+}
+
+.bingo-option-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.bingo-option-content b {
+    display: block;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.bingo-option-content small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.bingo-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 14px;
+}
+
+@media (max-width: 650px) {
+    #bingo {
+        scroll-margin-top: 38px;
+    }
+
+    .bingo-board {
+        padding: 23px;
+    }
+
+    .bingo-cell {
+        min-height: 148px;
+    }
+
+    .bingo-stamp {
+        height: 76px;
+    }
+
+    .bingo-toolbar {
+        align-items: flex-start;
+    }
+
+    .bingo-actions {
+        width: 100%;
+    }
+
+    .bingo-btn {
+        padding: 8px 11px;
+    }
+
+    .nav .links {
+        flex-wrap: wrap;
+        gap: 8px 13px;
+    }
+}
+
+@media print {
+    html, body {
+        background: #fff !important;
+        color-scheme: light;
+    }
+
+    body > header, body > footer, .hero, .main > :not(#bingo), #bingo > :not(.bingo-scroll) {
+        display: none !important;
+    }
+
+    .shell.main {
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    #bingo {
+        margin: 0 !important;
+    }
+
+    .bingo-scroll {
+        overflow: visible;
+        padding: 0;
+    }
+
+    .bingo-board {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        padding: 16px;
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .bingo-header {
+        margin-bottom: 12px;
+    }
+
+    .bingo-header h3 {
+        font-size: 37px;
+    }
+
+    .bingo-cell {
+        min-height: 100px;
+        aspect-ratio: auto;
+        height: 114px;
+        padding: 5px 4px 13px;
+        font-size: 12px;
+    }
+
+    .bingo-cell.is-filled .bingo-label {
+        font-size: 10px;
+    }
+
+    .bingo-stamp {
+        height: 56px;
+        width: 55%;
+    }
+
+    .bingo-cell .bingo-book-name {
+        font-size: 8px;
+    }
+
+    .bingo-footer {
+        margin-top: 12px;
+    }
+
+    .bingo-footer small {
+        margin-top: 10px;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .bingo-cell {
+        min-height: 200px;
+    }
+}
+@media screen {
+    .bingo-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .bingo-cell {
+        width: 100%;
+        min-width: 0;
+        min-height: 150px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        padding: 10px 8px 20px;
+
+        font-family: 'Quicksand', sans-serif;
+        font-weight: bold;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .bingo-cell.is-filled .bingo-label {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .bingo-cell .bingo-label {
+        width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .bingo-cell .bingo-stamp {
+        height: 65px;
+    }
+}

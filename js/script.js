@@ -159,6 +159,12 @@ async function init() {
     $('records').innerHTML = [['Le plus long', longest.title + ' · ' + longest.pages + ' p.'], ['Le plus court', shortest.title + ' · ' + shortest.pages + ' p.'], ['Mois le plus productif', busiest.name + ' · ' + busiest.books + ' livres / ' + fmt(busiest.pages).replace(/\u202f/g, ' ') + ' p.'], ['Mois le mieux noté', bestRated.name + ' · ' + fmt(avg(bestRated.items), 2) + '/5'], ['Saga coup de cœur', 'Les Somber Jann'], ['Autrice incontournable', 'Cynthia Havendean · 5 coups de cœur'], ['Plus grosse déception', ([...finished].sort((a, b) => a.rating - b.rating)[0].title + ' · ' + fmt(Math.min(...finished.map(b => b.rating)), 1) + '/5')]].map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
     $('current-readings').innerHTML = current.map((b, i) => `<div class="reading"><span id="current-cover-${i + 1}">${coverHtml(b.title)}</span><div><b>${esc(b.title)}</b><small>${b.detail ? esc(b.detail) + ' · ' : ''}${b.pages} pages</small></div></div>`).join('');
     render();
+    if (typeof window.initReadingBingo === 'function') {
+        window.initReadingBingo(books).catch(error => {
+            console.error(error);
+            $('bingo-message').textContent = 'Le bingo n’a pas pu être chargé.';
+        });
+    }
 }
 
 init().catch(error => {
