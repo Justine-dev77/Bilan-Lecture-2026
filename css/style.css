@@ -458,7 +458,7 @@ button:hover {
 
 .fav .heart {
   color:var(--pink);
-  font-size:18px;
+  font-size:19px;
   line-height:1;
   margin-bottom:15px
 }
@@ -1016,4 +1016,48 @@ button:hover {
 .mini {
   text-align: center;
   align-items: center;
+}
+.reading-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.reading-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.reading-progress-meta span {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.reading-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #392e3a;
+}
+
+.reading-progress::-webkit-progress-bar {
+  background: #392e3a;
+}
+
+.reading-progress::-webkit-progress-value {
+  background: var(--pink);
+  border-radius: 20px;
+}
+
+.reading-progress::-moz-progress-bar {
+  background: var(--pink);
+  border-radius: 20px;
 }

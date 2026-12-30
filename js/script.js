@@ -86,7 +86,7 @@ async function init() {
     $('ratings').innerHTML = ratings.map((r, i) => `<div class="rating-row"><span>${fmt(r, 1)}/5</span><div class="rating-track"><div class="rating-fill" style="width:${counts[i] / Math.max(...counts) * 100}%"></div></div><span>${counts[i]}</span></div>`).join('');
     $('insight').innerHTML = `<b>${fmt(finished.filter(b => b.rating >= 4).length / finished.length * 100, 1)} %</b> de mes lectures ont obtenu au moins 4/5.`;
     $('fav-count').textContent = favs.length + ' livres · 5/5';
-    $('favorites').innerHTML = favs.map(b => `<article class="fav">${coverHtml(b.title)}<div class="fav-content"><span class="heart" aria-label="Coup de cœur">♥</span><h3>${esc(b.title)}</h3><div class="author">${esc(bookInfo[b.title]?.author || '')}</div><small>${months[b.month - 1]} · ${b.pages} pages</small></div></article>`).join('');
+    $('favorites').innerHTML = favs.map(b => `<article class="fav">${coverHtml(b.title)}<div class="fav-content"><span class="heart" aria-label="Coup de cœur">🩷</span><h3>${esc(b.title)}</h3><div class="author">${esc(bookInfo[b.title]?.author || '')}</div><small>${months[b.month - 1]} · ${b.pages} pages</small></div></article>`).join('');
     $('month-filter').insertAdjacentHTML('beforeend', months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join(''));
     const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const monthlyGrid = $('months');
@@ -143,7 +143,7 @@ async function init() {
             if (!items.length) return '';
             const done = items.filter(b => b.rating !== null);
             const dnf = items.length - done.length;
-            return `<article class="month"><header class="month-header"><h3>${name}</h3><small>${done.length} livre${done.length === 1 ? '' : 's'}${dnf ? ' + DNF' : ''} · ${fmt(sum(items))} p.${done.length ? '<br>Note : ' + fmt(avg(done), 2) + '/5' : ''}</small></header>${items.map(b => `<div class="book">${coverHtml(b.title)}<div class="book-main"><div class="book-title">${esc(b.title)}</div><div class="book-meta">${esc(bookInfo[b.title]?.author || '')} · ${b.total ? b.pages + ' / ' + b.total : b.pages} pages · ${b.format}</div></div><div class="book-rating">${b.rating === null ? '<span class="dnf">DNF</span>' : fmt(b.rating, 1) + '/5' + (b.favorite ? ' ♥' : '') + '<small aria-hidden="true">' + '★'.repeat(Math.floor(b.rating)) + (b.rating % 1 ? '½' : '') + '</small>'}</div></div>`).join('')}</article>`;
+            return `<article class="month"><header class="month-header"><h3>${name}</h3><small>${done.length} livre${done.length === 1 ? '' : 's'}${dnf ? ' + DNF' : ''} · ${fmt(sum(items))} p.${done.length ? '<br>Note : ' + fmt(avg(done), 2) + '/5' : ''}</small></header>${items.map(b => `<div class="book">${coverHtml(b.title)}<div class="book-main"><div class="book-title">${esc(b.title)}</div><div class="book-meta">${esc(bookInfo[b.title]?.author || '')} · ${b.total ? b.pages + ' / ' + b.total : b.pages} pages · ${b.format}</div></div><div class="book-rating">${b.rating === null ? '<span class="dnf">DNF</span>' : fmt(b.rating, 1) + '/5' + (b.favorite ? ' ♡' : '') + '<small aria-hidden="true">' + '★'.repeat(Math.floor(b.rating)) + (b.rating % 1 ? '½' : '') + '</small>'}</div></div>`).join('')}</article>`;
         }).join('') || '<div class="empty">Aucune lecture ne correspond à ces filtres.</div>';
         layoutMasonry();
         drawChart();
@@ -157,7 +157,40 @@ async function init() {
     const longest = [...finished].sort((a, b) => b.pages - a.pages)[0],
         shortest = [...finished].sort((a, b) => a.pages - b.pages)[0];
     $('records').innerHTML = [['Le plus long', longest.title + ' · ' + longest.pages + ' p.'], ['Le plus court', shortest.title + ' · ' + shortest.pages + ' p.'], ['Mois le plus productif', busiest.name + ' · ' + busiest.books + ' livres / ' + fmt(busiest.pages).replace(/\u202f/g, ' ') + ' p.'], ['Mois le mieux noté', bestRated.name + ' · ' + fmt(avg(bestRated.items), 2) + '/5'], ['Saga coup de cœur', 'Les Somber Jann'], ['Autrice incontournable', 'Cynthia Havendean · 5 coups de cœur'], ['Plus grosse déception', ([...finished].sort((a, b) => a.rating - b.rating)[0].title + ' · ' + fmt(Math.min(...finished.map(b => b.rating)), 1) + '/5')]].map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
-    $('current-readings').innerHTML = current.map((b, i) => `<div class="reading"><span id="current-cover-${i + 1}">${coverHtml(b.title)}</span><div><b>${esc(b.title)}</b><small>${b.detail ? esc(b.detail) + ' · ' : ''}${b.pages} pages</small></div></div>`).join('');
+    $('current-readings').innerHTML = current.map((b, i) => {
+    const total = b.pages;
+    const known = Number.isFinite(b.pagesRead) && total > 0;
+    const read = known ? Math.max(0, Math.min(b.pagesRead, total)) : 0;
+    const percent = known ? Math.round(read / total * 100) : 0;
+
+    return `
+        <div class="reading">
+            <span id="current-cover-${i + 1}">
+                ${coverHtml(b.title)}
+            </span>
+
+            <div class="reading-info">
+                <b>${esc(b.title)}</b>
+
+                <div class="reading-progress-meta">
+                    <small>
+                        ${b.detail ? esc(b.detail) + ' · ' : ''}
+                        ${known ? read + ' / ' : ''}${total} pages
+                    </small>
+                    ${known ? `<span>${percent}%</span>` : ''}
+                </div>
+
+                ${known ? `
+                    <progress class="reading-progress"
+                              value="${read}"
+                              max="${total}"
+                              aria-label="Progression de la lecture">
+                    </progress>
+                ` : ''}
+            </div>
+        </div>
+    `;
+}).join('');
     render();
     if (typeof window.initReadingBingo === 'function') {
         window.initReadingBingo(books).catch(error => {

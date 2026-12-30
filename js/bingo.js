@@ -49,7 +49,9 @@
         try {
             const url = new URL(value, document.baseURI);
             return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
-        } catch { return null; }
+        } catch {
+            return null;
+        }
     };
     const makeCover = book => {
         const cover = make('span', 'bingo-stamp');
@@ -61,7 +63,7 @@
             img.loading = 'lazy';
             img.decoding = 'async';
             img.referrerPolicy = 'no-referrer';
-            img.addEventListener('error', () => img.remove(), {once:true});
+            img.addEventListener('error', () => img.remove(), {once: true});
             img.src = source;
             cover.append(img);
         }
@@ -72,19 +74,30 @@
         stamp.append(make('span', 'bingo-author-heart', '♥'), make('span', 'bingo-author-name', author.title));
         return stamp;
     };
+
     function download(blob, filename) {
         const url = URL.createObjectURL(blob);
         const link = make('a');
-        link.href = url; link.download = filename;
-        document.body.append(link); link.click(); link.remove();
+        link.href = url;
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+        link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
     function loadCover(url) {
         return new Promise(resolve => {
             if (!url) return resolve(null);
             const img = new Image();
             let settled = false;
-            const finish = value => { if (!settled) { settled = true; clearTimeout(timer); resolve(value); } };
+            const finish = value => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    resolve(value);
+                }
+            };
             const timer = setTimeout(() => finish(null), 8000);
             img.crossOrigin = 'anonymous';
             img.referrerPolicy = 'no-referrer';
@@ -93,149 +106,200 @@
             img.src = url;
         });
     }
+
     // Export sans dépendance : les couvertures doivent autoriser leur lecture par Canvas.
     async function exportPoster(assigned) {
         const unique = [...new Set(Object.values(assigned).map(b => safeCover(b.cover)).filter(Boolean))];
         const fetched = new Map(await Promise.all(unique.map(async url => [url, await loadCover(url)])));
         const canvas = make('canvas');
-        canvas.width = 1448; canvas.height = 2048;
+        canvas.width = 1448;
+        canvas.height = 2048;
         const c = canvas.getContext('2d');
         if (!c) throw Error('Canvas indisponible');
         const W = canvas.width, H = canvas.height, ink = '#2c2525', wine = '#702239', paper = '#faf6ef';
-        const rect = (x,y,w,h,r,fill,stroke,line=1) => {
-            c.beginPath(); c.roundRect(x,y,w,h,r);
-            if (fill) { c.fillStyle=fill; c.fill(); }
-            if (stroke) { c.strokeStyle=stroke; c.lineWidth=line; c.stroke(); }
-        };
-        function text(str,x,y,size,color=ink,font='Georgia',weight='400') {
-            c.font=weight+' '+size+'px '+font; c.fillStyle=color; c.textAlign='center'; c.textBaseline='middle'; c.fillText(str,x,y);
-        }
-        function lines(str,width,size,font='Georgia',weight='700',max=4) {
-            c.font=weight+' '+size+'px '+font;
-            const result=[]; let current='';
-            for(const word of str.split(/\s+/)) {
-                if(current && c.measureText(current+' '+word).width>width){result.push(current);current=word;}
-                else current=(current?current+' ':'')+word;
+        const rect = (x, y, w, h, r, fill, stroke, line = 1) => {
+            c.beginPath();
+            c.roundRect(x, y, w, h, r);
+            if (fill) {
+                c.fillStyle = fill;
+                c.fill();
             }
-            if(current) result.push(current);
-            if(result.length>max){result.length=max;let last=result[max-1];while(c.measureText(last+'…').width>width&&last.length)last=last.slice(0,-1);result[max-1]=last+'…';}
+            if (stroke) {
+                c.strokeStyle = stroke;
+                c.lineWidth = line;
+                c.stroke();
+            }
+        };
+
+        function text(str, x, y, size, color = ink, font = 'Georgia', weight = '400') {
+            c.font = weight + ' ' + size + 'px ' + font;
+            c.fillStyle = color;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(str, x, y);
+        }
+
+        function lines(str, width, size, font = 'Georgia', weight = '700', max = 4) {
+            c.font = weight + ' ' + size + 'px ' + font;
+            const result = [];
+            let current = '';
+            for (const word of str.split(/\s+/)) {
+                if (current && c.measureText(current + ' ' + word).width > width) {
+                    result.push(current);
+                    current = word;
+                } else current = (current ? current + ' ' : '') + word;
+            }
+            if (current) result.push(current);
+            if (result.length > max) {
+                result.length = max;
+                let last = result[max - 1];
+                while (c.measureText(last + '…').width > width && last.length) last = last.slice(0, -1);
+                result[max - 1] = last + '…';
+            }
             return result;
         }
-        const textBlock=(ls,x,y,size,step,color,font='Georgia',weight='700')=>ls.forEach((s,i)=>text(s,x,y+i*step,size,color,font,weight));
-        c.fillStyle=paper; c.fillRect(0,0,W,H);
-        rect(38,38,W-76,H-76,35,null,wine,3);rect(51,51,W-102,H-102,28,null,'#b995a0',1.8);
-        text('D É F I   L E C T U R E   ·   2 0 2 6',W/2,135,27,wine,'Arial','600');
-        text('My Reading',W/2,240,100,ink,'Georgia','700');
-        text('BINGO',W/2,345,65,wine,'Georgia','700');
-        text('♥',W/2,420,38,wine);
-        c.strokeStyle='#b995a0';c.lineWidth=2;c.beginPath();c.moveTo(420,420);c.lineTo(675,420);c.moveTo(773,420);c.lineTo(1028,420);c.stroke();
-        const x0=98,y0=480,w=242,h=242,gap=10;
-        let unavailable=0;
-        CASES.forEach((cell,i)=>{
-            const x=x0+(i%5)*(w+gap), y=y0+Math.floor(i/5)*(h+gap), dark=i===12;
-            const color=dark?'#fff9f4':ink, book=assigned[cell.id];
-            rect(x,y,w,h,10,dark?wine:i%2?'#faf0ec':'#f0e2e4','#b995a0',2);
-            if(book?.kind === 'author'){
-                rect(x+20,y+26,w-40,132,12,'#f9eee9',wine,2);
-                rect(x+25,y+31,w-50,122,9,null,'#b995a0',1);
-                text('♥',x+w/2,y+49,23,wine,'Arial','700');
-                const name=lines(book.title,w-58,23,'Georgia','700',3);
-                textBlock(name,x+w/2,y+98-(name.length-1)*12,23,24,wine);
-                const lab=lines(cell.label,w-22,22,'Georgia','700',3);
-                textBlock(lab,x+w/2,y+176,22,23,color);
-            }else if(book){
-                const pic=fetched.get(safeCover(book.cover)), maxW=106,maxH=137;
-                if(pic && pic.naturalWidth && pic.naturalHeight){
-                    const scale=Math.min(maxW/pic.naturalWidth,maxH/pic.naturalHeight), iw=pic.naturalWidth*scale,ih=pic.naturalHeight*scale;
-                    c.drawImage(pic,x+w/2-iw/2,y+8+(maxH-ih)/2,iw,ih);
-                }else {
+
+        const textBlock = (ls, x, y, size, step, color, font = 'Georgia', weight = '700') => ls.forEach((s, i) => text(s, x, y + i * step, size, color, font, weight));
+        c.fillStyle = paper;
+        c.fillRect(0, 0, W, H);
+        rect(38, 38, W - 76, H - 76, 35, null, wine, 3);
+        rect(51, 51, W - 102, H - 102, 28, null, '#b995a0', 1.8);
+        text('D É F I   L E C T U R E   ·   2 0 2 6', W / 2, 135, 27, wine, 'Arial', '600');
+        text('My Reading', W / 2, 240, 100, ink, 'Georgia', '700');
+        text('BINGO', W / 2, 345, 65, wine, 'Georgia', '700');
+        text('♥', W / 2, 420, 38, wine);
+        c.strokeStyle = '#b995a0';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(420, 420);
+        c.lineTo(675, 420);
+        c.moveTo(773, 420);
+        c.lineTo(1028, 420);
+        c.stroke();
+        const x0 = 98, y0 = 480, w = 242, h = 242, gap = 10;
+        let unavailable = 0;
+        CASES.forEach((cell, i) => {
+            const x = x0 + (i % 5) * (w + gap), y = y0 + Math.floor(i / 5) * (h + gap), dark = i === 12;
+            const color = dark ? '#fff9f4' : ink, book = assigned[cell.id];
+            rect(x, y, w, h, 10, dark ? wine : i % 2 ? '#faf0ec' : '#f0e2e4', '#b995a0', 2);
+            if (book?.kind === 'author') {
+                rect(x + 20, y + 26, w - 40, 132, 12, '#f9eee9', wine, 2);
+                rect(x + 25, y + 31, w - 50, 122, 9, null, '#b995a0', 1);
+                text('♥', x + w / 2, y + 49, 23, wine, 'Arial', '700');
+                const name = lines(book.title, w - 58, 23, 'Georgia', '700', 3);
+                textBlock(name, x + w / 2, y + 98 - (name.length - 1) * 12, 23, 24, wine);
+                const lab = lines(cell.label, w - 22, 22, 'Georgia', '700', 3);
+                textBlock(lab, x + w / 2, y + 176, 22, 23, color);
+            } else if (book) {
+                const pic = fetched.get(safeCover(book.cover)), maxW = 106, maxH = 137;
+                if (pic && pic.naturalWidth && pic.naturalHeight) {
+                    const scale = Math.min(maxW / pic.naturalWidth, maxH / pic.naturalHeight),
+                        iw = pic.naturalWidth * scale, ih = pic.naturalHeight * scale;
+                    c.drawImage(pic, x + w / 2 - iw / 2, y + 8 + (maxH - ih) / 2, iw, ih);
+                } else {
                     unavailable++;
-                    rect(x+w/2-maxW/2,y+8,maxW,maxH,5,'#e2cbd0');
-                    const title=lines(book.title,maxW-12,14,'Arial','700',6);
-                    textBlock(title,x+w/2,y+8+maxH/2-(title.length-1)*8,14,16,wine,'Arial');
+                    rect(x + w / 2 - maxW / 2, y + 8, maxW, maxH, 5, '#e2cbd0');
+                    const title = lines(book.title, maxW - 12, 14, 'Arial', '700', 6);
+                    textBlock(title, x + w / 2, y + 8 + maxH / 2 - (title.length - 1) * 8, 14, 16, wine, 'Arial');
                 }
-                const lab=lines(cell.label,w-22,22,'Georgia','700',3);
-                textBlock(lab,x+w/2,y+151,22,23,color);
+                const lab = lines(cell.label, w - 22, 22, 'Georgia', '700', 3);
+                textBlock(lab, x + w / 2, y + 151, 22, 23, color);
                 // The challenge remains fully legible; a title is also embedded in the cover or fallback.
-            }else{
-                const lab=lines(cell.label,w-32,29,'Georgia','700',4);
-                textBlock(lab,x+w/2,y+h/2-(lab.length-1)*17,29,34,color);
+            } else {
+                const lab = lines(cell.label, w - 32, 29, 'Georgia', '700', 4);
+                textBlock(lab, x + w / 2, y + h / 2 - (lab.length - 1) * 17, 29, 34, color);
             }
-            rect(x+w-28,y+h-28,19,19,4,book?(dark?paper:wine):null,dark?paper:wine,1.8);
-            if(book) text('✓',x+w-18.5,y+h-18.3,17,dark?wine:paper,'Arial','700');
+            rect(x + w - 28, y + h - 28, 19, 19, 4, book ? (dark ? paper : wine) : null, dark ? paper : wine, 1.8);
+            if (book) text('✓', x + w - 18.5, y + h - 18.3, 17, dark ? wine : paper, 'Arial', '700');
         });
-        text('365 jours de découvertes et d’obsessions littéraires',W/2,1800,26,'#775c66','Arial');
-        text('Mes cases validées : '+Object.keys(assigned).length+' / 25',W/2,1857,35,wine,'Georgia','700');
-        text('Justine’s Reading Memories · 2026',W/2,1950,26,'#775c66','Georgia');
-        const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Impossible de créer le PNG.')),'image/png'));
-        download(blob,'My-Reading-Bingo-2026.png');
+        text('365 jours de découvertes et d’obsessions littéraires', W / 2, 1800, 26, '#775c66', 'Arial');
+        text('Mes cases validées : ' + Object.keys(assigned).length + ' / 25', W / 2, 1857, 35, wine, 'Georgia', '700');
+        text('Justine’s Reading Memories · 2026', W / 2, 1950, 26, '#775c66', 'Georgia');
+        const blob = await new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(Error('Impossible de créer le PNG.')), 'image/png'));
+        download(blob, 'My-Reading-Bingo-2026.png');
         return unavailable;
     }
 
-    window.initReadingBingo = async function(books) {
-        const $=id=>document.getElementById(id);
-        const byTitle = new Map(books.map(b=>[b.title,b]));
+    window.initReadingBingo = async function (books) {
+        const $ = id => document.getElementById(id);
+        const byTitle = new Map(books.map(b => [b.title, b]));
         const authors = new Map();
-        for(const book of books){
-            const name=String(book.author || '').trim();
-            if(book.rating == null || !name) continue;
-            const key=normalize(name);
-            if(!authors.has(key)) authors.set(key,{kind:'author',title:name,count:0});
+        for (const book of books) {
+            const name = String(book.author || '').trim();
+            if (book.rating == null || !name) continue;
+            const key = normalize(name);
+            if (!authors.has(key)) authors.set(key, {kind: 'author', title: name, count: 0});
             authors.get(key).count++;
         }
-        const getChoice=(cell,value)=>cell.filter==='author'
-            ? authors.get(normalize(value?.kind==='author' ? value.name : byTitle.get(value)?.author || value))
+        const getChoice = (cell, value) => cell.filter === 'author'
+            ? authors.get(normalize(value?.kind === 'author' ? value.name : byTitle.get(value)?.author || value))
             : byTitle.get(value);
-        const grid=$('bingo-grid'), dialog=$('bingo-picker'), query=$('bingo-search'), message=$('bingo-message');
-        if(!grid || !dialog) return;
+        const grid = $('bingo-grid'), dialog = $('bingo-picker'), query = $('bingo-search'),
+            message = $('bingo-message');
+        if (!grid || !dialog) return;
         if (!EDIT_MODE) {
             $('bingo-save').hidden = true;
             document.querySelector('.bingo-hint')
                 ?.setAttribute('hidden', '');
         }
+
         function validate(raw) {
-            const out={};
-            if(!raw || raw.year!==YEAR || !raw.assignments || typeof raw.assignments!=='object')return out;
-            for(const cell of CASES){
-                const value=raw.assignments[cell.id], choice=getChoice(cell,value);
-                if(cell.filter==='author'){
-                    if(choice)out[cell.id]={kind:'author',name:choice.title};
-                }else if(choice && allowed(cell,choice))out[cell.id]=value;
+            const out = {};
+            if (!raw || raw.year !== YEAR || !raw.assignments || typeof raw.assignments !== 'object') return out;
+            for (const cell of CASES) {
+                const value = raw.assignments[cell.id], choice = getChoice(cell, value);
+                if (cell.filter === 'author') {
+                    if (choice) out[cell.id] = {kind: 'author', name: choice.title};
+                } else if (choice && allowed(cell, choice)) out[cell.id] = value;
             }
             return out;
         }
-        let published={};
+
+        let published = {};
         try {
-            const response=await fetch('./data/bingo.json',{cache:'no-cache'});
-            if(response.ok) published=validate(await response.json());
-        } catch { /* The bingo can start empty even without a config. */ }
-        let assignments={...published};
+            const response = await fetch('./data/bingo.json', {cache: 'no-cache'});
+            if (response.ok) published = validate(await response.json());
+        } catch { /* The bingo can start empty even without a config. */
+        }
+        let assignments = {...published};
         try {
             const raw = EDIT_MODE
                 ? localStorage.getItem(STORAGE_KEY)
                 : null;
-            if(raw){const parsed=JSON.parse(raw);if(parsed?.year===YEAR)assignments=validate(parsed);}
-        } catch { message.textContent='Sauvegarde locale indisponible. Exporte tes choix pour les conserver.'; }
-        let active=null, trigger=null;
-        const payload=()=>({year:YEAR,assignments:{...assignments}});
-        function persist() {
-            try {localStorage.setItem(STORAGE_KEY,JSON.stringify(payload()));}
-            catch {message.textContent='Le navigateur n’a pas pu sauvegarder tes choix. Exporte le JSON pour les conserver.';}
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed?.year === YEAR) assignments = validate(parsed);
+            }
+        } catch {
+            message.textContent = 'Sauvegarde locale indisponible. Exporte tes choix pour les conserver.';
         }
+        let active = null, trigger = null;
+        const payload = () => ({year: YEAR, assignments: {...assignments}});
+
+        function persist() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload()));
+            } catch {
+                message.textContent = 'Le navigateur n’a pas pu sauvegarder tes choix. Exporte le JSON pour les conserver.';
+            }
+        }
+
         function draw() {
-            const count=Object.keys(assignments).length;
-            $('bingo-progress').textContent=count+' / 25 cases validées';
-            $('bingo-board-count').textContent='Mes cases validées : '+count+' / 25';
-            grid.replaceChildren(...CASES.map(cell=>{
-                const b=getChoice(cell,assignments[cell.id]);
-                const btn=make('button','bingo-cell'+(b?' is-filled':''));
-                btn.type='button';btn.dataset.cell=cell.id;
-                btn.setAttribute('aria-label',cell.label+(b?' — '+b.title+' — modifier':cell.filter==='author'?' — choisir un auteur':' — choisir un livre'));
-                if(b) btn.append(b.kind==='author'?makeAuthorStamp(b):makeCover(b));
-                btn.append(make('span','bingo-label',cell.label));
-                if(b && b.kind!=='author')btn.append(make('span','bingo-book-name',b.title));
-                const check=make('span','bingo-tick',b?'✓':'');
-                check.setAttribute('aria-hidden','true'); btn.append(check);
+            const count = Object.keys(assignments).length;
+            $('bingo-progress').textContent = count + ' / 25 cases validées';
+            $('bingo-board-count').textContent = 'Mes cases validées : ' + count + ' / 25';
+            grid.replaceChildren(...CASES.map(cell => {
+                const b = getChoice(cell, assignments[cell.id]);
+                const btn = make('button', 'bingo-cell' + (b ? ' is-filled' : ''));
+                btn.type = 'button';
+                btn.dataset.cell = cell.id;
+                btn.setAttribute('aria-label', cell.label + (b ? ' — ' + b.title + ' — modifier' : cell.filter === 'author' ? ' — choisir un auteur' : ' — choisir un livre'));
+                if (b) btn.append(b.kind === 'author' ? makeAuthorStamp(b) : makeCover(b));
+                btn.append(make('span', 'bingo-label', cell.label));
+                if (b && b.kind !== 'author') btn.append(make('span', 'bingo-book-name', b.title));
+                const check = make('span', 'bingo-tick', b ? '✓' : '');
+                check.setAttribute('aria-hidden', 'true');
+                btn.append(check);
                 if (EDIT_MODE) {
                     btn.addEventListener('click', () => open(cell, btn));
                 } else {
@@ -244,76 +308,106 @@
                 return btn;
             }));
         }
+
         function options() {
-            if(!active)return;
-            const q=normalize(query.value.trim());
-            if(active.filter==='author'){
-                const list=[...authors.values()].filter(a=>normalize(a.title).includes(q))
-                    .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
-                $('bingo-options').replaceChildren(...list.map(a=>{
-                    const btn=make('button','bingo-option');btn.type='button';
-                    btn.setAttribute('aria-pressed',String(getChoice(active,assignments[active.id])===a));
-                    const copy=make('span','bingo-option-content');
-                    copy.append(make('b','',a.title),make('small','',a.count+' livre'+(a.count>1?'s':'')+' terminé'+(a.count>1?'s':'')+' en 2026'));
+            if (!active) return;
+            const q = normalize(query.value.trim());
+            if (active.filter === 'author') {
+                const list = [...authors.values()].filter(a => normalize(a.title).includes(q))
+                    .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+                $('bingo-options').replaceChildren(...list.map(a => {
+                    const btn = make('button', 'bingo-option');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-pressed', String(getChoice(active, assignments[active.id]) === a));
+                    const copy = make('span', 'bingo-option-content');
+                    copy.append(make('b', '', a.title), make('small', '', a.count + ' livre' + (a.count > 1 ? 's' : '') + ' terminé' + (a.count > 1 ? 's' : '') + ' en 2026'));
                     btn.append(copy);
-                    btn.addEventListener('click',()=>{
-                        assignments[active.id]={kind:'author',name:a.title};persist();dialog.close();draw();focusCell();
+                    btn.addEventListener('click', () => {
+                        assignments[active.id] = {kind: 'author', name: a.title};
+                        persist();
+                        dialog.close();
+                        draw();
+                        focusCell();
                     });
                     return btn;
                 }));
-                if(!list.length)$('bingo-options').append(make('p','bingo-picker-note','Aucun auteur correspondant.'));
+                if (!list.length) $('bingo-options').append(make('p', 'bingo-picker-note', 'Aucun auteur correspondant.'));
                 return;
             }
-            const list=books.filter(b=>allowed(active,b)&&normalize(b.title+' '+(b.author||'')).includes(q))
-                .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
-            $('bingo-options').replaceChildren(...list.map(b=>{
-                const btn=make('button','bingo-option');btn.type='button';
-                btn.setAttribute('aria-pressed',String(assignments[active.id]===b.title));
-                const copy=make('span','bingo-option-content');
-                copy.append(make('b','',b.title),make('small','',(b.author||'')+' · '+b.pages+' p. · '+(b.rating===null?'DNF':b.rating+'/5')+(b.favorite?' ♥':'')));
-                btn.append(makeCover(b),copy);
-                btn.addEventListener('click',()=>{
-                    assignments[active.id]=b.title;persist();dialog.close();draw();focusCell();
+            const list = books.filter(b => allowed(active, b) && normalize(b.title + ' ' + (b.author || '')).includes(q))
+                .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+            $('bingo-options').replaceChildren(...list.map(b => {
+                const btn = make('button', 'bingo-option');
+                btn.type = 'button';
+                btn.setAttribute('aria-pressed', String(assignments[active.id] === b.title));
+                const copy = make('span', 'bingo-option-content');
+                copy.append(make('b', '', b.title), make('small', '', (b.author || '') + ' · ' + b.pages + ' p. · ' + (b.rating === null ? 'DNF' : b.rating + '/5') + (b.favorite ? ' ♥' : '')));
+                btn.append(makeCover(b), copy);
+                btn.addEventListener('click', () => {
+                    assignments[active.id] = b.title;
+                    persist();
+                    dialog.close();
+                    draw();
+                    focusCell();
                 });
                 return btn;
             }));
-            if(!list.length)$('bingo-options').append(make('p','bingo-picker-note','Aucune lecture correspondante.'));
+            if (!list.length) $('bingo-options').append(make('p', 'bingo-picker-note', 'Aucune lecture correspondante.'));
         }
-        function focusCell(){
-            if(active)grid.querySelector('[data-cell="'+active.id+'"]')?.focus({preventScroll:true});
+
+        function focusCell() {
+            if (active) grid.querySelector('[data-cell="' + active.id + '"]')?.focus({preventScroll: true});
         }
-        function open(cell,btn) {
-            active=cell;trigger=btn;query.value='';
-            $('bingo-picker-title').textContent=cell.label;
-            const authorMode=cell.filter==='author';
-            dialog.querySelector('.bingo-dialog-kicker').textContent=authorMode?'Choisir un auteur':'Choisir un livre';
-            dialog.querySelector('.bingo-search-label').textContent=authorMode?'Rechercher un auteur lu en 2026':'Rechercher parmi mes lectures 2026';
-            query.placeholder=authorMode?'Nom de l’auteur…':'Titre ou auteur…';
-            $('bingo-remove').textContent=authorMode?'Retirer l’auteur de cette case':'Retirer le livre de cette case';
-            $('bingo-remove').disabled=!assignments[cell.id];
-            $('bingo-picker-note').textContent=authorMode?'Choisis ton auteur ou ton autrice parmi tes lectures terminées.':cell.filter==='dnf'?'Seuls les livres abandonnés sont proposés.':cell.filter==='long'?'Seuls les livres terminés de plus de 500 pages sont proposés.':'Choisis parmi tes livres terminés en 2026.';
-            options();dialog.showModal();query.focus();
+
+        function open(cell, btn) {
+            active = cell;
+            trigger = btn;
+            query.value = '';
+            $('bingo-picker-title').textContent = cell.label;
+            const authorMode = cell.filter === 'author';
+            dialog.querySelector('.bingo-dialog-kicker').textContent = authorMode ? 'Choisir un auteur' : 'Choisir un livre';
+            dialog.querySelector('.bingo-search-label').textContent = authorMode ? 'Rechercher un auteur lu en 2026' : 'Rechercher parmi mes lectures 2026';
+            query.placeholder = authorMode ? 'Nom de l’auteur…' : 'Titre ou auteur…';
+            $('bingo-remove').textContent = authorMode ? 'Retirer l’auteur de cette case' : 'Retirer le livre de cette case';
+            $('bingo-remove').disabled = !assignments[cell.id];
+            $('bingo-picker-note').textContent = authorMode ? 'Choisis ton auteur ou ton autrice parmi tes lectures terminées.' : cell.filter === 'dnf' ? 'Seuls les livres abandonnés sont proposés.' : cell.filter === 'long' ? 'Seuls les livres terminés de plus de 500 pages sont proposés.' : 'Choisis parmi tes livres terminés en 2026.';
+            options();
+            dialog.showModal();
+            query.focus();
         }
-        query.addEventListener('input',options);
-        $('bingo-close').addEventListener('click',()=>dialog.close());
-        dialog.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true});});
-        $('bingo-remove').addEventListener('click',()=>{
-            if(!active)return;
-            delete assignments[active.id];persist();dialog.close();draw();focusCell();
+
+        query.addEventListener('input', options);
+        $('bingo-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => {
+            if (trigger?.isConnected) trigger.focus({preventScroll: true});
         });
-        $('bingo-save').addEventListener('click',()=>{
-            download(new Blob([JSON.stringify(payload(),null,2)+'\n'],{type:'application/json'}),'bingo.json');
-            message.textContent='Choix exportés. Pour les publier sur ton site Git, remplace data/bingo.json par ce fichier.';
+        $('bingo-remove').addEventListener('click', () => {
+            if (!active) return;
+            delete assignments[active.id];
+            persist();
+            dialog.close();
+            draw();
+            focusCell();
         });
-        $('bingo-print').addEventListener('click',()=>window.print());
-        $('bingo-export').addEventListener('click',async()=>{
-            const button=$('bingo-export');button.disabled=true;message.textContent='Préparation de ton bingo…';
+        $('bingo-save').addEventListener('click', () => {
+            download(new Blob([JSON.stringify(payload(), null, 2) + '\n'], {type: 'application/json'}), 'bingo.json');
+            message.textContent = 'Choix exportés. Pour les publier sur ton site Git, remplace data/bingo.json par ce fichier.';
+        });
+        $('bingo-print').addEventListener('click', () => window.print());
+        $('bingo-export').addEventListener('click', async () => {
+            const button = $('bingo-export');
+            button.disabled = true;
+            message.textContent = 'Préparation de ton bingo…';
             try {
-                const snapshot=Object.fromEntries(CASES.filter(cell=>assignments[cell.id]).map(cell=>[cell.id,getChoice(cell,assignments[cell.id])]).filter(([,choice])=>choice));
-                const missing=await exportPoster(snapshot);
-                message.textContent=missing?('Image créée. '+missing+' couverture(s) distante(s) non exportable(s) : elles ont été remplacées par leur titre. Pour conserver leur rendu à l’écran, utilise Imprimer / PDF.'):'Ton bingo est prêt !';
-            }catch(err){console.error(err);message.textContent='Export PNG impossible. Essaie Imprimer / PDF.';}
-            finally{button.disabled=false;}
+                const snapshot = Object.fromEntries(CASES.filter(cell => assignments[cell.id]).map(cell => [cell.id, getChoice(cell, assignments[cell.id])]).filter(([, choice]) => choice));
+                const missing = await exportPoster(snapshot);
+                message.textContent = missing ? ('Image créée. ' + missing + ' couverture(s) distante(s) non exportable(s) : elles ont été remplacées par leur titre. Pour conserver leur rendu à l’écran, utilise Imprimer / PDF.') : 'Ton bingo est prêt !';
+            } catch (err) {
+                console.error(err);
+                message.textContent = 'Export PNG impossible. Essaie Imprimer / PDF.';
+            } finally {
+                button.disabled = false;
+            }
         });
         draw();
     };
