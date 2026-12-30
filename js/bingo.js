@@ -2,6 +2,8 @@
 
 (() => {
     const YEAR = 2026;
+    const EDIT_MODE = ['localhost', '127.0.0.1', '[::1]']
+        .includes(window.location.hostname);
     const STORAGE_KEY = 'velvet-reading-bingo-2026-v1';
     const CASES = [
         ['coup-de-coeur', 'Un coup de cœur'],
@@ -186,6 +188,11 @@
             : byTitle.get(value);
         const grid=$('bingo-grid'), dialog=$('bingo-picker'), query=$('bingo-search'), message=$('bingo-message');
         if(!grid || !dialog) return;
+        if (!EDIT_MODE) {
+            $('bingo-save').hidden = true;
+            document.querySelector('.bingo-hint')
+                ?.setAttribute('hidden', '');
+        }
         function validate(raw) {
             const out={};
             if(!raw || raw.year!==YEAR || !raw.assignments || typeof raw.assignments!=='object')return out;
@@ -204,7 +211,9 @@
         } catch { /* The bingo can start empty even without a config. */ }
         let assignments={...published};
         try {
-            const raw=localStorage.getItem(STORAGE_KEY);
+            const raw = EDIT_MODE
+                ? localStorage.getItem(STORAGE_KEY)
+                : null;
             if(raw){const parsed=JSON.parse(raw);if(parsed?.year===YEAR)assignments=validate(parsed);}
         } catch { message.textContent='Sauvegarde locale indisponible. Exporte tes choix pour les conserver.'; }
         let active=null, trigger=null;
@@ -227,7 +236,11 @@
                 if(b && b.kind!=='author')btn.append(make('span','bingo-book-name',b.title));
                 const check=make('span','bingo-tick',b?'✓':'');
                 check.setAttribute('aria-hidden','true'); btn.append(check);
-                btn.addEventListener('click',()=>open(cell,btn));
+                if (EDIT_MODE) {
+                    btn.addEventListener('click', () => open(cell, btn));
+                } else {
+                    btn.disabled = true;
+                }
                 return btn;
             }));
         }
