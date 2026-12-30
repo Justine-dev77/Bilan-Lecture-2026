@@ -23,7 +23,7 @@
         ['why-choose', 'Un Why Choose'],
         ['couverture', 'Une couverture sublime'],
         ['bouleversee', 'Un livre qui m’a bouleversée'],
-        ['auteur', 'Un auteur favori'],
+        ['auteur', 'Un auteur favori', 'author'],
         ['spicy', 'Un livre très spicy'],
         ['serial-killer', 'Un tueur en série'],
         ['dnf', 'Un livre abandonné', 'dnf'],
@@ -64,6 +64,11 @@
             cover.append(img);
         }
         return cover;
+    };
+    const makeAuthorStamp = author => {
+        const stamp = make('span', 'bingo-stamp bingo-author-stamp');
+        stamp.append(make('span', 'bingo-author-heart', '♥'), make('span', 'bingo-author-name', author.title));
+        return stamp;
     };
     function download(blob, filename) {
         const url = URL.createObjectURL(blob);
@@ -128,7 +133,15 @@
             const x=x0+(i%5)*(w+gap), y=y0+Math.floor(i/5)*(h+gap), dark=i===12;
             const color=dark?'#fff9f4':ink, book=assigned[cell.id];
             rect(x,y,w,h,10,dark?wine:i%2?'#faf0ec':'#f0e2e4','#b995a0',2);
-            if(book){
+            if(book?.kind === 'author'){
+                rect(x+20,y+26,w-40,132,12,'#f9eee9',wine,2);
+                rect(x+25,y+31,w-50,122,9,null,'#b995a0',1);
+                text('♥',x+w/2,y+49,23,wine,'Arial','700');
+                const name=lines(book.title,w-58,23,'Georgia','700',3);
+                textBlock(name,x+w/2,y+98-(name.length-1)*12,23,24,wine);
+                const lab=lines(cell.label,w-22,22,'Georgia','700',3);
+                textBlock(lab,x+w/2,y+176,22,23,color);
+            }else if(book){
                 const pic=fetched.get(safeCover(book.cover)), maxW=106,maxH=137;
                 if(pic && pic.naturalWidth && pic.naturalHeight){
                     const scale=Math.min(maxW/pic.naturalWidth,maxH/pic.naturalHeight), iw=pic.naturalWidth*scale,ih=pic.naturalHeight*scale;
@@ -160,14 +173,27 @@
     window.initReadingBingo = async function(books) {
         const $=id=>document.getElementById(id);
         const byTitle = new Map(books.map(b=>[b.title,b]));
+        const authors = new Map();
+        for(const book of books){
+            const name=String(book.author || '').trim();
+            if(book.rating == null || !name) continue;
+            const key=normalize(name);
+            if(!authors.has(key)) authors.set(key,{kind:'author',title:name,count:0});
+            authors.get(key).count++;
+        }
+        const getChoice=(cell,value)=>cell.filter==='author'
+            ? authors.get(normalize(value?.kind==='author' ? value.name : byTitle.get(value)?.author || value))
+            : byTitle.get(value);
         const grid=$('bingo-grid'), dialog=$('bingo-picker'), query=$('bingo-search'), message=$('bingo-message');
         if(!grid || !dialog) return;
         function validate(raw) {
             const out={};
             if(!raw || raw.year!==YEAR || !raw.assignments || typeof raw.assignments!=='object')return out;
             for(const cell of CASES){
-                const title=raw.assignments[cell.id], book=byTitle.get(title);
-                if(book && allowed(cell,book))out[cell.id]=title;
+                const value=raw.assignments[cell.id], choice=getChoice(cell,value);
+                if(cell.filter==='author'){
+                    if(choice)out[cell.id]={kind:'author',name:choice.title};
+                }else if(choice && allowed(cell,choice))out[cell.id]=value;
             }
             return out;
         }
@@ -192,13 +218,13 @@
             $('bingo-progress').textContent=count+' / 25 cases validées';
             $('bingo-board-count').textContent='Mes cases validées : '+count+' / 25';
             grid.replaceChildren(...CASES.map(cell=>{
-                const b=byTitle.get(assignments[cell.id]);
+                const b=getChoice(cell,assignments[cell.id]);
                 const btn=make('button','bingo-cell'+(b?' is-filled':''));
                 btn.type='button';btn.dataset.cell=cell.id;
-                btn.setAttribute('aria-label',cell.label+(b?' — '+b.title+' — modifier':' — choisir un livre'));
-                if(b) btn.append(makeCover(b));
+                btn.setAttribute('aria-label',cell.label+(b?' — '+b.title+' — modifier':cell.filter==='author'?' — choisir un auteur':' — choisir un livre'));
+                if(b) btn.append(b.kind==='author'?makeAuthorStamp(b):makeCover(b));
                 btn.append(make('span','bingo-label',cell.label));
-                if(b)btn.append(make('span','bingo-book-name',b.title));
+                if(b && b.kind!=='author')btn.append(make('span','bingo-book-name',b.title));
                 const check=make('span','bingo-tick',b?'✓':'');
                 check.setAttribute('aria-hidden','true'); btn.append(check);
                 btn.addEventListener('click',()=>open(cell,btn));
@@ -208,6 +234,23 @@
         function options() {
             if(!active)return;
             const q=normalize(query.value.trim());
+            if(active.filter==='author'){
+                const list=[...authors.values()].filter(a=>normalize(a.title).includes(q))
+                    .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
+                $('bingo-options').replaceChildren(...list.map(a=>{
+                    const btn=make('button','bingo-option');btn.type='button';
+                    btn.setAttribute('aria-pressed',String(getChoice(active,assignments[active.id])===a));
+                    const copy=make('span','bingo-option-content');
+                    copy.append(make('b','',a.title),make('small','',a.count+' livre'+(a.count>1?'s':'')+' terminé'+(a.count>1?'s':'')+' en 2026'));
+                    btn.append(copy);
+                    btn.addEventListener('click',()=>{
+                        assignments[active.id]={kind:'author',name:a.title};persist();dialog.close();draw();focusCell();
+                    });
+                    return btn;
+                }));
+                if(!list.length)$('bingo-options').append(make('p','bingo-picker-note','Aucun auteur correspondant.'));
+                return;
+            }
             const list=books.filter(b=>allowed(active,b)&&normalize(b.title+' '+(b.author||'')).includes(q))
                 .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
             $('bingo-options').replaceChildren(...list.map(b=>{
@@ -229,8 +272,13 @@
         function open(cell,btn) {
             active=cell;trigger=btn;query.value='';
             $('bingo-picker-title').textContent=cell.label;
+            const authorMode=cell.filter==='author';
+            dialog.querySelector('.bingo-dialog-kicker').textContent=authorMode?'Choisir un auteur':'Choisir un livre';
+            dialog.querySelector('.bingo-search-label').textContent=authorMode?'Rechercher un auteur lu en 2026':'Rechercher parmi mes lectures 2026';
+            query.placeholder=authorMode?'Nom de l’auteur…':'Titre ou auteur…';
+            $('bingo-remove').textContent=authorMode?'Retirer l’auteur de cette case':'Retirer le livre de cette case';
             $('bingo-remove').disabled=!assignments[cell.id];
-            $('bingo-picker-note').textContent=cell.filter==='dnf'?'Seuls les livres abandonnés sont proposés.':cell.filter==='long'?'Seuls les livres terminés de plus de 500 pages sont proposés.':'Choisis parmi tes livres terminés en 2026.';
+            $('bingo-picker-note').textContent=authorMode?'Choisis ton auteur ou ton autrice parmi tes lectures terminées.':cell.filter==='dnf'?'Seuls les livres abandonnés sont proposés.':cell.filter==='long'?'Seuls les livres terminés de plus de 500 pages sont proposés.':'Choisis parmi tes livres terminés en 2026.';
             options();dialog.showModal();query.focus();
         }
         query.addEventListener('input',options);
@@ -248,7 +296,7 @@
         $('bingo-export').addEventListener('click',async()=>{
             const button=$('bingo-export');button.disabled=true;message.textContent='Préparation de ton bingo…';
             try {
-                const snapshot=Object.fromEntries(Object.entries(assignments).map(([id,title])=>[id,byTitle.get(title)]));
+                const snapshot=Object.fromEntries(CASES.filter(cell=>assignments[cell.id]).map(cell=>[cell.id,getChoice(cell,assignments[cell.id])]).filter(([,choice])=>choice));
                 const missing=await exportPoster(snapshot);
                 message.textContent=missing?('Image créée. '+missing+' couverture(s) distante(s) non exportable(s) : elles ont été remplacées par leur titre. Pour conserver leur rendu à l’écran, utilise Imprimer / PDF.'):'Ton bingo est prêt !';
             }catch(err){console.error(err);message.textContent='Export PNG impossible. Essaie Imprimer / PDF.';}

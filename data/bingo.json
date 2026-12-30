@@ -1,4 +1,25 @@
 {
   "year": 2026,
-  "assignments": {}
+  "assignments": {
+    "coup-de-coeur": "Psychotic",
+    "pleurer": "The Devil's Sons — Tome 3",
+    "stalker": "Death's Obsession",
+    "saga": "The Never King",
+    "500-pages": "Anderson",
+    "bouleversee": "The Devil's Sons — Tome 3",
+    "dnf": "Le Serment des ailes noires",
+    "auteur": {
+      "kind": "author",
+      "name": "Cynthia Havendean"
+    },
+    "masques": "Crie pour nous",
+    "deception": "Winter Stalker",
+    "mafia": "Tempted by the Devil",
+    "decouverte": "Mindf*ck série — Le Risque",
+    "why-choose": "Brûle pour nous",
+    "spicy": "Bain de sang",
+    "deteste": "Dévorer les ténèbres",
+    "serial-killer": "Dans l'ombre de Zachary — Tome 1",
+    "rapide": "The Fae Princes"
+  }
 }

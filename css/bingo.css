@@ -548,3 +548,31 @@
         height: 65px;
     }
 }
+.bingo-cell .bingo-author-stamp {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 90%;
+    max-width: 130px;
+    height: auto;
+    min-height: 65px;
+    padding: 8px;
+    background: #faf6ef;
+    color: #702239;
+    border: 3px double #702239;
+    border-radius: 8px;
+    box-shadow: none;
+    font-family: inherit;
+    font-weight: 700;
+}
+
+.bingo-author-stamp .bingo-author-heart {
+    font-size: 19px;
+    padding: 0;
+}
+
+.bingo-author-stamp .bingo-author-name {
+    font-size: 13px;
+    padding: 2px 0;
+    line-height: 1.3;
+}
