@@ -1,4 +1,17 @@
 {
   "year": 2025,
-  "assignments": {}
+  "assignments": {
+    "premier-coup-de-coeur": "Monster",
+    "book-boyfriend": "The Devil's Sons — Tome 1",
+    "deception": "Borderline — Tome 1",
+    "morally-black": "Monster",
+    "gout-lecture": "The Devil's Sons — Tome 1",
+    "interdite": "Little Stranger",
+    "meilleure": "Monster",
+    "decouverte": "Toutes",
+    "univers": [
+      "Monster",
+      "The Devil's Sons — Tome 1"
+    ]
+  }
 }
