@@ -4,22 +4,41 @@
     "coup-de-coeur": "Psychotic",
     "pleurer": "The Devil's Sons — Tome 3",
     "stalker": "Death's Obsession",
+    "masques": "Crie pour nous",
     "saga": "The Never King",
+    "deteste": "Dévorer les ténèbres",
     "500-pages": "Anderson",
+    "decouverte": "Mindf*ck série — Le Risque",
+    "fin": "Slasher",
+    "interdite": "Romanov's Demon",
+    "rapide": "The Fae Princes",
+    "mafia": "Tempted by the Devil",
+    "deception": "Winter Stalker",
+    "why-choose": "Brûle pour nous",
     "bouleversee": "The Devil's Sons — Tome 3",
-    "dnf": "Le Serment des ailes noires",
     "auteur": {
       "kind": "author",
       "name": "Cynthia Havendean"
     },
-    "masques": "Crie pour nous",
-    "deception": "Winter Stalker",
-    "mafia": "Tempted by the Devil",
-    "decouverte": "Mindf*ck série — Le Risque",
-    "why-choose": "Brûle pour nous",
     "spicy": "Bain de sang",
-    "deteste": "Dévorer les ténèbres",
     "serial-killer": "Dans l'ombre de Zachary — Tome 1",
-    "rapide": "The Fae Princes"
+    "dnf": "Le Serment des ailes noires",
+    "surprise": "Mindf*ck série — Tous les mensonges",
+    "morally-black": {
+      "kind": "custom",
+      "name": "TROP ♡"
+    },
+    "couverture": "Anderson",
+    "meilleure": [
+      "Anderson",
+      "Maniac",
+      "Psychotic",
+      "The Devil's Sons — Tome 3"
+    ],
+    "book-boyfriend": [
+      "Psychotic",
+      "The Devil's Sons — Tome 2"
+    ],
+    "relire": "Death's Obsession"
   }
 }

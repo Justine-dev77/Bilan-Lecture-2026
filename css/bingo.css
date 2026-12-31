@@ -514,6 +514,7 @@
         min-height: 200px;
     }
 }
+
 @media screen {
     .bingo-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -548,6 +549,7 @@
         height: 65px;
     }
 }
+
 .bingo-cell .bingo-author-stamp {
     display: flex;
     flex-direction: column;
@@ -576,10 +578,129 @@
     padding: 2px 0;
     line-height: 1.3;
 }
+
 .bingo-cell:disabled,
 .bingo-cell:disabled:hover {
     opacity: 1;
     cursor: default;
     filter: none;
     outline: none;
+}
+
+/* Tampons multiples et personnalisés — bilan 2026 */
+.bingo-cell .bingo-multi-stamps {
+    width: 100%;
+    max-width: 106px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    justify-items: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.bingo-cell .bingo-multi-stamps .bingo-stamp {
+    width: 100%;
+    max-width: 51px;
+    min-width: 0;
+    height: 39px;
+    font-size: 8px;
+}
+
+.bingo-cell .bingo-multi-stamps .bingo-stamp span {
+    padding: 2px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+}
+
+.bingo-cell .bingo-multi-stamps:not(.bingo-two-stamps) .bingo-stamp:nth-child(3):last-child {
+    grid-column: 1 / -1;
+}
+
+.bingo-cell .bingo-two-stamps .bingo-stamp {
+    height: 65px;
+}
+
+.bingo-too-many-stamp,
+.bingo-cell .bingo-too-many-stamp,
+.bingo-option .bingo-too-many-stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 76px;
+    max-width: 100%;
+    height: 65px;
+    flex-shrink: 0;
+    background: #faf6ef;
+    color: #702239;
+    border: 2px solid #702239;
+    border-radius: 8px;
+    box-shadow: none;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+}
+
+.bingo-too-many-stamp .bingo-too-many-label {
+    font-size: 16px;
+    padding: 0;
+}
+
+.bingo-too-many-stamp .bingo-too-many-heart {
+    font-size: 24px;
+    line-height: 1;
+    padding: 0;
+}
+
+.bingo-option:disabled {
+    opacity: .46;
+    cursor: not-allowed;
+}
+
+.bingo-dialog-footer {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#bingo [hidden] {
+    display: none !important;
+}
+
+@media screen {
+    .bingo-cell.is-multiple {
+        min-height: 150px;
+        aspect-ratio: 1 / 1;
+        gap: 4px;
+        padding: 7px 8px 17px;
+    }
+
+    .bingo-cell.is-multiple .bingo-label {
+        font-size: 12px;
+        line-height: 1.24;
+    }
+}
+
+@media print {
+    .bingo-cell .bingo-multi-stamps {
+        max-width: 80px;
+        gap: 2px;
+    }
+
+    .bingo-cell .bingo-multi-stamps .bingo-stamp {
+        height: 29px;
+        font-size: 6px;
+    }
+
+    .bingo-cell .bingo-two-stamps .bingo-stamp {
+        height: 56px;
+    }
+
+    .bingo-cell .bingo-too-many-stamp {
+        height: 56px;
+    }
 }

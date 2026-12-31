@@ -32,6 +32,11 @@
         ['surprise', 'Une belle surprise'],
         ['meilleure', 'Ma meilleure lecture de l’année']
     ].map(([id, label, filter]) => ({id, label, filter}));
+    const maxBooks = cell => ['book-boyfriend', 'meilleure'].includes(cell.id) ? 4 : 1;
+    const allowsTooMany = cell => ['morally-black', 'book-boyfriend'].includes(cell.id);
+    const TOO_MANY = 'TROP ♡';
+    const asList = value => Array.isArray(value) ? value : value ? [value] : [];
+    const tooMany = value => value?.kind === 'custom' && value.name === TOO_MANY;
     const normalize = value => String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const make = (tag, cls, text) => {
         const node = document.createElement(tag);
@@ -55,6 +60,7 @@
     };
     const makeCover = book => {
         const cover = make('span', 'bingo-stamp');
+        cover.title = book.title;
         cover.append(make('span', '', book.title));
         const source = safeCover(book.cover);
         if (source) {
@@ -72,6 +78,14 @@
     const makeAuthorStamp = author => {
         const stamp = make('span', 'bingo-stamp bingo-author-stamp');
         stamp.append(make('span', 'bingo-author-heart', '♥'), make('span', 'bingo-author-name', author.title));
+        return stamp;
+    };
+
+    const makeTooManyStamp = () => {
+        const stamp = make('span', 'bingo-stamp bingo-too-many-stamp');
+        const heart = make('span', 'bingo-too-many-heart', '♡');
+        heart.setAttribute('aria-hidden', 'true');
+        stamp.append(make('span', 'bingo-too-many-label', 'TROP'), heart);
         return stamp;
     };
 
@@ -109,7 +123,7 @@
 
     // Export sans dépendance : les couvertures doivent autoriser leur lecture par Canvas.
     async function exportPoster(assigned) {
-        const unique = [...new Set(Object.values(assigned).map(b => safeCover(b.cover)).filter(Boolean))];
+        const unique = [...new Set(Object.values(assigned).flatMap(asList).filter(b => b && b.kind !== 'author' && b.kind !== 'custom').map(b => safeCover(b.cover)).filter(Boolean))];
         const fetched = new Map(await Promise.all(unique.map(async url => [url, await loadCover(url)])));
         const canvas = make('canvas');
         canvas.width = 1448;
@@ -180,9 +194,35 @@
         let unavailable = 0;
         CASES.forEach((cell, i) => {
             const x = x0 + (i % 5) * (w + gap), y = y0 + Math.floor(i / 5) * (h + gap), dark = i === 12;
-            const color = dark ? '#fff9f4' : ink, book = assigned[cell.id];
+            const color = dark ? '#fff9f4' : ink, choice = assigned[cell.id];
+            const selected = asList(choice), book = selected[0];
             rect(x, y, w, h, 10, dark ? wine : i % 2 ? '#faf0ec' : '#f0e2e4', '#b995a0', 2);
-            if (book?.kind === 'author') {
+            if (book?.kind === 'custom') {
+                rect(x+45, y+28, w-90, 120, 10, '#faf6ef', wine, 3);
+                text('TROP', x+w/2, y+68, 32, wine, 'Arial', '700');
+                text('♡', x+w/2, y+113, 42, wine, 'Arial', '600');
+                const lab=lines(cell.label,w-22,22,'Arial','600',3);
+                textBlock(lab,x+w/2,y+170,22,23,color,'Arial','600');
+            } else if (selected.length > 1) {
+                const rows=selected.length>2?2:1, maxW=rows===2?78:95, maxH=rows===2?69:137;
+                selected.forEach((b,j)=>{
+                    const row=Math.floor(j/2), col=j%2;
+                    const center=x+w/2+(selected.length===3&&j===2?0:(col===0?-1:1)*(maxW+8)/2);
+                    const top=y+7+row*(maxH+5), pic=fetched.get(safeCover(b.cover));
+                    if(pic && pic.naturalWidth && pic.naturalHeight){
+                        const scale=Math.min(maxW/pic.naturalWidth,maxH/pic.naturalHeight);
+                        const iw=pic.naturalWidth*scale,ih=pic.naturalHeight*scale;
+                        c.drawImage(pic,center-iw/2,top+(maxH-ih)/2,iw,ih);
+                    }else{
+                        unavailable++;
+                        rect(center-maxW/2,top,maxW,maxH,4,'#e2cbd0');
+                        const size=rows===2?11:13, title=lines(b.title,maxW-8,size,'Arial','700',rows===2?4:6);
+                        textBlock(title,center,top+maxH/2-(title.length-1)*(size+2)/2,size,size+2,wine,'Arial');
+                    }
+                });
+                const lab=lines(cell.label,w-22,22,'Arial','600',3);
+                textBlock(lab,x+w/2,y+166,22,23,color,'Arial','600');
+            } else if (book?.kind === 'author') {
                 rect(x + 20, y + 26, w - 40, 132, 12, '#f9eee9', wine, 2);
                 rect(x + 25, y + 31, w - 50, 122, 9, null, '#b995a0', 1);
                 text('♥', x + w / 2, y + 49, 23, wine, 'Arial', '700');
@@ -234,6 +274,16 @@
         const getChoice = (cell, value) => cell.filter === 'author'
             ? authors.get(normalize(value?.kind === 'author' ? value.name : byTitle.get(value)?.author || value))
             : byTitle.get(value);
+        const getChoices = (cell, value) => {
+            if (allowsTooMany(cell) && tooMany(value)) return [{kind: 'custom', title: TOO_MANY}];
+            if (cell.filter === 'author') {
+                const author = getChoice(cell, value);
+                return author ? [author] : [];
+            }
+            return [...new Set(asList(value).filter(title => typeof title === 'string'))]
+                .map(title => byTitle.get(title)).filter(book => book && allowed(cell, book))
+                .slice(0, maxBooks(cell));
+        };
         const grid = $('bingo-grid'), dialog = $('bingo-picker'), query = $('bingo-search'),
             message = $('bingo-message');
         if (!grid || !dialog) return;
@@ -247,10 +297,11 @@
             const out = {};
             if (!raw || raw.year !== YEAR || !raw.assignments || typeof raw.assignments !== 'object') return out;
             for (const cell of CASES) {
-                const value = raw.assignments[cell.id], choice = getChoice(cell, value);
-                if (cell.filter === 'author') {
-                    if (choice) out[cell.id] = {kind: 'author', name: choice.title};
-                } else if (choice && allowed(cell, choice)) out[cell.id] = value;
+                const value = raw.assignments[cell.id], choices = getChoices(cell, value);
+                if (!choices.length) continue;
+                if (choices[0].kind === 'custom') out[cell.id] = {kind: 'custom', name: TOO_MANY};
+                else if (cell.filter === 'author') out[cell.id] = {kind: 'author', name: choices[0].title};
+                else out[cell.id] = maxBooks(cell)>1 ? choices.map(book=>book.title) : choices[0].title;
             }
             return out;
         }
@@ -274,9 +325,17 @@
             message.textContent = 'Sauvegarde locale indisponible. Exporte tes choix pour les conserver.';
         }
         let active = null, trigger = null;
+        const finishButton = make('button', 'bingo-btn', 'Terminer');
+        finishButton.type = 'button';
+        finishButton.hidden = true;
+        if (EDIT_MODE) {
+            $('bingo-remove').parentElement.append(finishButton);
+            finishButton.addEventListener('click', () => {dialog.close();focusCell();});
+        }
         const payload = () => ({year: YEAR, assignments: {...assignments}});
 
         function persist() {
+            if (!EDIT_MODE) return;
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload()));
             } catch {
@@ -289,14 +348,20 @@
             $('bingo-progress').textContent = count + ' / 25 cases validées';
             $('bingo-board-count').textContent = 'Mes cases validées : ' + count + ' / 25';
             grid.replaceChildren(...CASES.map(cell => {
-                const b = getChoice(cell, assignments[cell.id]);
-                const btn = make('button', 'bingo-cell' + (b ? ' is-filled' : ''));
+                const choices = getChoices(cell, assignments[cell.id]), b = choices[0];
+                const multi = choices.length > 1;
+                const btn = make('button', 'bingo-cell' + (b ? ' is-filled' : '') + (multi ? ' is-multiple' : ''));
                 btn.type = 'button';
                 btn.dataset.cell = cell.id;
-                btn.setAttribute('aria-label', cell.label + (b ? ' — ' + b.title + ' — modifier' : cell.filter === 'author' ? ' — choisir un auteur' : ' — choisir un livre'));
-                if (b) btn.append(b.kind === 'author' ? makeAuthorStamp(b) : makeCover(b));
+                btn.setAttribute('aria-label', cell.label + (b ? ' — ' + choices.map(item=>item.title).join(' · ') : '') + (EDIT_MODE ? ' — choisir ou modifier' : ''));
+                if (multi) {
+                    const stamps=make('span','bingo-multi-stamps'+(choices.length===2?' bingo-two-stamps':''));
+                    choices.forEach(book=>stamps.append(makeCover(book)));
+                    btn.append(stamps);
+                    btn.title=choices.map(book=>book.title).join(' • ');
+                } else if(b) btn.append(b.kind==='author'?makeAuthorStamp(b):b.kind==='custom'?makeTooManyStamp():makeCover(b));
                 btn.append(make('span', 'bingo-label', cell.label));
-                if (b && b.kind !== 'author') btn.append(make('span', 'bingo-book-name', b.title));
+                if (b && !multi && b.kind !== 'author' && b.kind !== 'custom') btn.append(make('span', 'bingo-book-name', b.title));
                 const check = make('span', 'bingo-tick', b ? '✓' : '');
                 check.setAttribute('aria-hidden', 'true');
                 btn.append(check);
@@ -310,7 +375,7 @@
         }
 
         function options() {
-            if (!active) return;
+            if (!EDIT_MODE || !active) return;
             const q = normalize(query.value.trim());
             if (active.filter === 'author') {
                 const list = [...authors.values()].filter(a => normalize(a.title).includes(q))
@@ -323,6 +388,7 @@
                     copy.append(make('b', '', a.title), make('small', '', a.count + ' livre' + (a.count > 1 ? 's' : '') + ' terminé' + (a.count > 1 ? 's' : '') + ' en 2026'));
                     btn.append(copy);
                     btn.addEventListener('click', () => {
+                        if (!EDIT_MODE) return;
                         assignments[active.id] = {kind: 'author', name: a.title};
                         persist();
                         dialog.close();
@@ -334,25 +400,54 @@
                 if (!list.length) $('bingo-options').append(make('p', 'bingo-picker-note', 'Aucun auteur correspondant.'));
                 return;
             }
+            const limit=maxBooks(active), multi=limit>1;
+            const selected=getChoices(active,assignments[active.id]).filter(b=>b.kind!=='custom').map(b=>b.title);
             const list = books.filter(b => allowed(active, b) && normalize(b.title + ' ' + (b.author || '')).includes(q))
                 .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
-            $('bingo-options').replaceChildren(...list.map(b => {
+            const choices=list.map(b => {
                 const btn = make('button', 'bingo-option');
                 btn.type = 'button';
-                btn.setAttribute('aria-pressed', String(assignments[active.id] === b.title));
+                const chosen=selected.includes(b.title);
+                btn.setAttribute('aria-pressed', String(chosen));
+                btn.disabled=multi && selected.length>=limit && !chosen;
                 const copy = make('span', 'bingo-option-content');
                 copy.append(make('b', '', b.title), make('small', '', (b.author || '') + ' · ' + b.pages + ' p. · ' + (b.rating === null ? 'DNF' : b.rating + '/5') + (b.favorite ? ' ♥' : '')));
                 btn.append(makeCover(b), copy);
                 btn.addEventListener('click', () => {
+                    if(!EDIT_MODE)return;
+                    if(multi){
+                        const current=getChoices(active,assignments[active.id]).filter(book=>book.kind!=='custom').map(book=>book.title);
+                        const next=current.includes(b.title)?current.filter(title=>title!==b.title):current.length<limit?[...current,b.title]:current;
+                        if(next.length)assignments[active.id]=next;
+                        else delete assignments[active.id];
+                        persist();draw();
+                        const listNode=$('bingo-options'), scroll=listNode.scrollTop;
+                        options();listNode.scrollTop=scroll;
+                        return;
+                    }
                     assignments[active.id] = b.title;
-                    persist();
-                    dialog.close();
-                    draw();
-                    focusCell();
+                    persist();dialog.close();draw();focusCell();
                 });
                 return btn;
-            }));
-            if (!list.length) $('bingo-options').append(make('p', 'bingo-picker-note', 'Aucune lecture correspondante.'));
+            });
+            if(allowsTooMany(active) && (!q || normalize(TOO_MANY).includes(q))){
+                const custom=make('button','bingo-option bingo-custom-option');
+                custom.type='button';
+                custom.setAttribute('aria-pressed',String(tooMany(assignments[active.id])));
+                const copy=make('span','bingo-option-content');
+                copy.append(make('b','',TOO_MANY),make('small','','Impossible de choisir !'));
+                custom.append(makeTooManyStamp(),copy);
+                custom.addEventListener('click',()=>{
+                    if(!EDIT_MODE)return;
+                    assignments[active.id]={kind:'custom',name:TOO_MANY};
+                    persist();dialog.close();draw();focusCell();
+                });
+                choices.unshift(custom);
+            }
+            $('bingo-options').replaceChildren(...choices);
+            $('bingo-remove').disabled=!assignments[active.id];
+            if(multi)$('bingo-picker-note').textContent=selected.length+' / '+limit+' livres sélectionnés. Clique pour ajouter ou retirer, puis sur Terminer.'+(allowsTooMany(active)?' Ou choisis « TROP ♡ ».':'');
+            if(!choices.length)$('bingo-options').append(make('p','bingo-picker-note','Aucune lecture correspondante.'));
         }
 
         function focusCell() {
@@ -360,17 +455,21 @@
         }
 
         function open(cell, btn) {
+            if (!EDIT_MODE) return;
             active = cell;
             trigger = btn;
             query.value = '';
             $('bingo-picker-title').textContent = cell.label;
             const authorMode = cell.filter === 'author';
-            dialog.querySelector('.bingo-dialog-kicker').textContent = authorMode ? 'Choisir un auteur' : 'Choisir un livre';
+            const multi = maxBooks(cell)>1;
+            finishButton.hidden = !multi;
+            dialog.querySelector('.bingo-dialog-kicker').textContent = authorMode ? 'Choisir un auteur' : multi ? 'Choisir jusqu’à 4 livres' : 'Choisir un livre';
             dialog.querySelector('.bingo-search-label').textContent = authorMode ? 'Rechercher un auteur lu en 2026' : 'Rechercher parmi mes lectures 2026';
             query.placeholder = authorMode ? 'Nom de l’auteur…' : 'Titre ou auteur…';
-            $('bingo-remove').textContent = authorMode ? 'Retirer l’auteur de cette case' : 'Retirer le livre de cette case';
+            $('bingo-remove').textContent = authorMode ? 'Retirer l’auteur de cette case' : 'Vider cette case';
             $('bingo-remove').disabled = !assignments[cell.id];
             $('bingo-picker-note').textContent = authorMode ? 'Choisis ton auteur ou ton autrice parmi tes lectures terminées.' : cell.filter === 'dnf' ? 'Seuls les livres abandonnés sont proposés.' : cell.filter === 'long' ? 'Seuls les livres terminés de plus de 500 pages sont proposés.' : 'Choisis parmi tes livres terminés en 2026.';
+            if (cell.id==='morally-black') $('bingo-picker-note').textContent = 'Choisis un livre ou le tampon personnalisé « TROP ♡ ».';
             options();
             dialog.showModal();
             query.focus();
@@ -382,7 +481,7 @@
             if (trigger?.isConnected) trigger.focus({preventScroll: true});
         });
         $('bingo-remove').addEventListener('click', () => {
-            if (!active) return;
+            if (!EDIT_MODE || !active) return;
             delete assignments[active.id];
             persist();
             dialog.close();
@@ -390,6 +489,7 @@
             focusCell();
         });
         $('bingo-save').addEventListener('click', () => {
+            if (!EDIT_MODE) return;
             download(new Blob([JSON.stringify(payload(), null, 2) + '\n'], {type: 'application/json'}), 'bingo.json');
             message.textContent = 'Choix exportés. Pour les publier sur ton site Git, remplace data/bingo.json par ce fichier.';
         });
@@ -399,7 +499,7 @@
             button.disabled = true;
             message.textContent = 'Préparation de ton bingo…';
             try {
-                const snapshot = Object.fromEntries(CASES.filter(cell => assignments[cell.id]).map(cell => [cell.id, getChoice(cell, assignments[cell.id])]).filter(([, choice]) => choice));
+                const snapshot = Object.fromEntries(CASES.map(cell => [cell.id, getChoices(cell, assignments[cell.id])]).filter(([, choices]) => choices.length));
                 const missing = await exportPoster(snapshot);
                 message.textContent = missing ? ('Image créée. ' + missing + ' couverture(s) distante(s) non exportable(s) : elles ont été remplacées par leur titre. Pour conserver leur rendu à l’écran, utilise Imprimer / PDF.') : 'Ton bingo est prêt !';
             } catch (err) {
