@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velvet · Journal de lecture 2027</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bilan-2027.css">
+</head>
+<body class="velvet-2027">
+<header class="top">
+  <div class="shell nav">
+    <a class="brand" href="#haut" aria-label="Retour en haut">
+      <svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8c-5-4-10-4-13-3v20c5-1 9 0 13 3 4-3 8-1 13-3V5c-3-1-8-1-13 3Zm0 0v20"/><path d="m22 11 2 3 2-3"/></svg>
+      <span>Velvet<small>Journal de lecture</small></span>
+    </a>
+    <nav class="archive-years" aria-label="Bilans annuels">
+      <a href="2025.html">2025</a>
+      <a href="index.html">2026</a>
+      <a href="2027.html" aria-current="page">2027</a>
+    </nav>
+    <span class="date">Du 1er janvier au 31 décembre 2027</span>
+  </div>
+</header>
+<main id="haut">
+  <section class="hero">
+    <div class="shell">
+      <div>
+        <div class="eyebrow">Mon année littéraire · 2027</div>
+        <h1>Un nouveau <em>chapitre</em></h1>
+        <p class="lede">Une nouvelle année, de nouvelles histoires et de nouvelles obsessions littéraires…</p>
+      </div>
+      <div class="hero-stats" id="year-stats"></div>
+    </div>
+  </section>
+  <div class="shell main">
+    <nav class="year-nav" aria-label="Rubriques 2027">
+      <a href="#pal">Ma PAL</a><a href="#current">En lecture</a><a href="#statistics">Statistiques</a><a href="#favorites">Coups de cœur</a><a href="#readings">Lectures</a><a href="#challenges">Challenges</a><a href="#bingo">Bingo</a>
+    </nav>
+    <div id="editor-tools" class="year-tools panel" hidden>
+      <strong>Mon journal privé · édition locale</strong>
+      <div class="year-actions">
+        <button id="new-book" type="button">Ajouter un livre</button>
+        <button id="catalog-open" type="button">Choisir dans Velvet Archives</button>
+        <button id="photo-edit" type="button">Photo de ma PAL</button>
+        <button id="year-export" type="button">Exporter le JSON public</button>
+        <button id="year-import" type="button">Importer un bilan 2027</button>
+        <input id="year-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="year-muted">Tes modifications restent dans ce navigateur jusqu’à l’export du JSON et sa publication sur GitHub.</p>
+    </div>
+    <p id="year-message" role="status" class="year-message"></p>
+    <section class="section" id="pal">
+      <div class="section-head"><div><h2>Ma PAL 2027</h2><p>50 livres papier à découvrir, un mini-livre à la fois.</p></div></div>
+      <div class="pal-photo" id="pal-photo" hidden><img alt="Ma sélection de livres papier pour 2027" id="pal-photo-img"></div>
+      <div class="panel goal-panel">
+        <div class="goal-top"><div><span class="eyebrow">My Reading Goal</span><strong id="goal-count" class="goal-count">0 / 50</strong><span>Livres terminés cette année</span></div><div class="goal-side"><strong id="pal-count">0 / 50</strong><span>Livres sélectionnés dans ma PAL</span><small id="pal-read-count"></small></div></div>
+        <progress id="goal-progress" value="0" max="50"></progress>
+        <div class="pal-legend"><span>● Terminé</span><span class="gray-key">● À lire / en cours</span></div>
+        <div id="pal-grid" class="pal-grid"></div>
+      </div>
+    </section>
+    <section class="section" id="current">
+      <div class="section-head"><div><h2>Encore en lecture</h2><p>Mon avancée, page après page.</p></div></div>
+      <div class="year-current" id="current-list"></div>
+      <div id="outside-pal" hidden><h3>Autres livres à lire</h3><div class="year-current" id="outside-pal-list"></div></div>
+    </section>
+    <section class="section" id="statistics">
+      <div class="section-head"><div><h2>Une année en chiffres</h2><p>Mes lectures terminées et mon rythme de lecture.</p></div></div>
+      <div class="stats" id="year-secondary"></div>
+    </section>
+    <section class="section two">
+      <article class="panel"><div class="panel-head"><h3>Au fil des mois</h3><div class="seg" aria-label="Unité du graphique"><button id="chart-books" type="button" class="active" aria-pressed="true">Livres</button><button id="chart-pages" type="button" aria-pressed="false">Pages</button></div></div><div class="year-chart" id="year-chart"></div></article>
+      <article class="panel"><div class="panel-head"><h3>Mes notes</h3></div><div class="rating-bars" id="year-ratings"></div></article>
+    </section>
+    <section class="section" id="favorites"><div class="section-head"><h2>Mes coups de cœur</h2></div><div class="favorites" id="year-favorites"></div></section>
+    <section class="section" id="readings">
+      <div class="section-head"><h2>Mes lectures, mois par mois</h2></div>
+      <div class="controls"><input id="reading-search" type="search" placeholder="Rechercher un livre…" aria-label="Rechercher"><select id="reading-month" aria-label="Filtrer par mois"><option value="">Tous les mois</option></select><select id="reading-format" aria-label="Filtrer par format"><option value="">Tous les formats</option><option>Papier</option><option>Ebook</option></select></div>
+      <div id="year-months" class="year-months"></div>
+    </section>
+    <section class="section"><article class="panel"><h3>Mes petits records</h3><ul class="records" id="year-records"></ul></article></section>
+    <section class="section" id="challenges">
+      <div class="section-head"><div><h2>Mes challenges</h2><p>Mes deux défis littéraires de l’année.</p></div><button id="challenge-edit" class="local-action" type="button" hidden>Configurer</button></div>
+      <div class="year-challenges" id="challenge-list"></div>
+    </section>
+    <section class="section" id="bingo">
+      <div class="section-head"><div><h2>My Reading Bingo 2027</h2><p>Un livre par case. Une ligne, une colonne ou une diagonale = BINGO !</p></div><span class="eyebrow" id="bingo-count"></span></div>
+      <div class="year-bingo">
+        <div class="year-bingo-header"><span>DÉFI LECTURE · 2027</span><h3>Dark romance <em>BOOK BINGO</em></h3><div class="bingo-decoration">──── ♡ ────</div></div>
+        <div class="year-bingo-grid" id="bingo-grid-27"></div>
+        <p class="year-bingo-footer" id="bingo-footer"></p>
+        <small>Justine’s Reading Memories · 2027</small>
+      </div>
+    </section>
+    <p class="method">Les pages complètes des livres terminés sont attribuées à leur mois de fin de lecture. Les pages des DNF sont incluses dans le total comptabilisé. Les lectures en cours restent exclues.</p>
+  </div>
+</main>
+<footer class="footer"><div class="shell"><span>Velvet · Journal de lecture 2027</span><span>2027</span></div></footer>
+<dialog id="book-dialog" class="year-dialog">
+  <form id="book-form">
+    <div class="dialog-title"><h3 id="book-dialog-title">Modifier un livre</h3><button data-close="book-dialog" type="button" aria-label="Fermer">×</button></div>
+    <div class="edit-grid">
+      <label>Titre<input id="edit-title" required maxlength="200"></label>
+      <label>Auteur / autrice<input id="edit-author" maxlength="160"></label>
+      <label>Format<select id="edit-format"><option>Broché</option><option>Relié</option><option>Poche</option><option>Ebook</option><option>Autre</option></select></label>
+      <label>Couverture (URL ou chemin)<input id="edit-cover"></label>
+      <label>Pages totales<input id="edit-total" type="number" min="0" max="99999" required></label>
+      <label>Pages lues<input id="edit-pages" type="number" min="0" max="99999" required></label>
+      <label>État<select id="edit-status"><option value="unread">À lire</option><option value="reading">En cours</option><option value="finished">Terminé</option><option value="dnf">Abandonné</option></select></label>
+      <label>Date de fin / abandon<input id="edit-date" type="date" min="2027-01-01" max="2027-12-31"></label>
+      <label>Note / 5<select id="edit-rating"><option value="">Non noté</option></select></label>
+      <label class="inline-check"><input id="edit-favorite" type="checkbox"> Coup de cœur ♡</label>
+      <label class="inline-check"><input id="edit-pal" type="checkbox"> Dans ma PAL papier de 50 livres</label>
+    </div>
+    <p id="edit-error" role="alert"></p>
+    <div class="dialog-actions"><button id="book-delete" class="subtle" type="button">Supprimer du bilan</button><button type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+<dialog id="catalog-dialog" class="year-dialog">
+  <div class="dialog-title"><h3>Choisir dans Velvet Archives</h3><button data-close="catalog-dialog" type="button" aria-label="Fermer">×</button></div>
+  <label>Ton export Velvet Archives (reste dans ton navigateur)<input id="catalog-file" type="file" accept=".json,application/json"></label>
+  <label>Rechercher un titre ou un auteur<input id="catalog-search" type="search" placeholder="Rechercher…"></label>
+  <label class="inline-check"><input id="catalog-paper" type="checkbox" checked> Papier uniquement</label>
+  <label class="inline-check"><input id="catalog-quick" type="checkbox" checked> Ajouter directement à ma PAL (papier)</label>
+  <p id="catalog-count" class="year-muted"></p>
+  <p class="year-muted">Sélectionne les livres à ajouter à ta PAL ou à tes lectures. Seules leurs informations de lecture seront conservées.</p>
+  <div id="catalog-list" class="picker-list"></div>
+</dialog>
+<dialog id="photo-dialog" class="year-dialog"><form id="photo-form"><div class="dialog-title"><h3>Ma photo de PAL</h3><button data-close="photo-dialog" type="button">×</button></div><label>Chemin de l’image dans le projet ou URL<input id="photo-path" placeholder="images/pal-2027.jpg"></label><p class="year-muted">Ajoute ta photo au dossier images/ du projet, puis indique son chemin ici.</p><div class="dialog-actions"><button type="submit">Enregistrer</button></div></form></dialog>
+<dialog id="challenge-dialog" class="year-dialog"><form id="challenge-form"><div class="dialog-title"><h3>Mes challenges 2027</h3><button data-close="challenge-dialog" type="button">×</button></div><div id="challenge-fields"></div><div class="dialog-actions"><button type="submit">Enregistrer</button></div></form></dialog>
+<dialog id="bingo-dialog" class="year-dialog"><div class="dialog-title"><h3 id="bingo-pick-title"></h3><button data-close="bingo-dialog" type="button">×</button></div><input id="bingo-search-27" type="search" placeholder="Rechercher un livre…" aria-label="Rechercher"><div id="bingo-picker-list" class="picker-list"></div><div class="dialog-actions"><button id="bingo-clear" type="button" class="subtle">Retirer le tampon</button></div></dialog>
+<script src="js/bilan-2027.js"></script>
+</body>
+</html>

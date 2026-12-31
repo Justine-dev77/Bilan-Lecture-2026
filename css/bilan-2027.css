@@ -1,0 +1,90 @@
+/* Velvet 2027 : uniquement les styles de la nouvelle page. */
+.velvet-2027 [hidden] {display:none!important}
+.velvet-2027 .archive-years,.year-nav,.year-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.velvet-2027 .archive-years a,.year-nav a {border:1px solid var(--border);border-radius:8px;padding:8px 13px;color:var(--muted);font-size:13px;font-weight:700}
+.velvet-2027 .archive-years a[aria-current],.year-nav a:hover {color:var(--pink);border-color:var(--deep);background:var(--panel2)}
+.year-nav {margin:0 0 26px}
+.year-tools {margin-bottom:20px}
+.year-actions {margin-top:12px}
+.velvet-2027 button:not(.bar-btn):not(.pal-slot):not(.year-bingo-cell):not(.picker-item):not(.year-edit-card):not(.seg button) {border:1px solid var(--border);border-radius:8px;padding:8px 13px;background:var(--panel2);color:var(--pink);font-weight:700;font-size:13px}
+.velvet-2027 button:disabled {opacity:.45;cursor:not-allowed}
+.year-muted,.year-message {color:var(--muted);font-size:13px;margin:9px 0}
+.year-message:empty {display:none}
+.goal-top {display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.goal-top>div {display:grid;gap:3px}
+.goal-top span,.goal-top small {color:var(--muted);font-size:13px}
+.goal-top .eyebrow {color:var(--pink)}
+.goal-count {font-size:clamp(34px,5vw,54px);line-height:1.15;color:var(--pink)}
+.goal-side strong {font-size:24px;color:var(--ink)}
+.goal-side {text-align:right}
+.velvet-2027 progress {display:block;width:100%;height:8px;border:0;border-radius:20px;background:var(--border);accent-color:var(--pink);overflow:hidden}
+.velvet-2027 progress::-webkit-progress-bar {background:var(--border);border-radius:20px}
+.velvet-2027 progress::-webkit-progress-value {background:var(--pink);border-radius:20px}
+.velvet-2027 progress::-moz-progress-bar {background:var(--pink);border-radius:20px}
+.goal-panel>progress {margin:18px 0}
+.pal-legend {display:flex;justify-content:end;gap:16px;font-size:12px;color:var(--pink);margin-bottom:14px}
+.gray-key {color:var(--muted)}
+.pal-grid {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:16px 12px}
+.pal-slot {display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;min-width:0;background:none;color:var(--muted);border:0;padding:0;text-align:center;font:inherit;position:relative}
+.pal-cover {position:relative;display:grid;place-items:center;aspect-ratio:2/3;width:100%;background:#302632;border:1px solid #634459;border-radius:5px;overflow:hidden;color:var(--muted);font-size:11px;padding:3px}
+.pal-cover img {position:absolute;width:100%;height:100%;inset:0;object-fit:contain;background:#29232a}
+.pal-slot:not(.is-read) .pal-cover img {filter:grayscale(1);opacity:.58}
+.pal-slot.is-read .pal-cover {border-color:var(--pink);box-shadow:0 0 10px #e8a4c02c}
+.pal-slot.is-empty .pal-cover {border-style:dashed;opacity:.62}
+.pal-title {font-size:11px;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.pal-status {position:absolute;top:3px;right:3px;font-size:10px;padding:2px 5px;background:#1b161ee8;color:var(--pink);border-radius:4px;z-index:1}
+.pal-photo {margin:0 0 18px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pal-photo img {display:block;width:100%;max-height:520px;object-fit:contain;background:var(--panel)}
+.year-current,.year-challenges {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.year-edit-card {text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:13px;align-items:center;width:100%;font:inherit}
+.year-edit-card .cover-wrap {flex:none}
+.year-edit-card .reading-info {min-width:0;flex:1}
+.year-edit-card .reading-info small {color:var(--muted);display:block;margin:4px 0}
+.progress-line {display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin:7px 0}
+.progress-line strong {color:var(--pink)}
+.year-stats .mini strong {font-variant-numeric:tabular-nums}
+.year-chart {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;min-height:180px;align-items:end;margin:15px 0 8px}
+.year-chart .bar-col {display:grid;grid-template-rows:24px 120px 24px;align-items:end;justify-items:center;gap:3px;font-size:10px;color:var(--muted)}
+.year-chart .bar-space {width:75%;height:120px;display:flex;align-items:flex-end}
+.year-chart .bar-fill {width:100%;background:var(--pink);border-radius:4px 4px 0 0;min-height:0}
+.year-chart .bar-label {font-size:10px;color:var(--ink)}
+.year-months {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.year-months .month {min-width:0}
+.year-months .book {width:100%;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid var(--border);font:inherit}
+.year-months .book:last-child {border-bottom:0}
+.year-challenge {display:grid;gap:10px}
+.year-challenge h3 {margin:0}
+.year-bingo {max-width:800px;margin:auto;background:#faf6ef;color:#30252a;border:5px double #702239;border-radius:18px;padding:clamp(12px,4vw,36px);text-align:center}
+.year-bingo-header>span {font-size:12px;letter-spacing:3px;color:#702239}
+.year-bingo-header h3 {font:700 clamp(32px,5vw,54px)/1.15 Georgia,serif;margin:12px 0}
+.year-bingo-header h3 em {display:block;font-size:.57em;color:#702239;font-style:normal;letter-spacing:2px;margin-top:8px}
+.bingo-decoration {color:#702239;margin:16px 0}
+.year-bingo-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.year-bingo-cell {position:relative;min-width:0;min-height:125px;background:#f0e2e4;color:#30252a;border:1px solid #b995a0;border-radius:7px;font:600 13px/1.3 var(--font-body);padding:7px 4px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;overflow-wrap:anywhere}
+.year-bingo-cell:nth-child(even) {background:#faf0ec}
+.year-bingo-cell:nth-child(13) {background:#702239;color:#fff9f4}
+.year-bingo-cell .bingo-pic {display:block;height:58px;width:42px;object-fit:contain;background:#d6b9c3;border-radius:3px}
+.year-bingo-cell small {font:500 9px/1.2 var(--font-body)}
+.year-bingo-cell .check {position:absolute;right:5px;bottom:4px;font-size:12px}
+.year-bingo-footer {font:700 19px Georgia,serif;color:#702239;margin:20px 0 12px}
+.year-bingo>small {font:italic 13px Georgia,serif;color:#775c66}
+.year-dialog {background:var(--panel);color:var(--ink);border:1px solid var(--deep);border-radius:14px;padding:22px;width:min(620px,96vw);max-height:85dvh;overflow:auto}
+.year-dialog::backdrop {background:#100b15b8;backdrop-filter:blur(4px)}
+.dialog-title {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.dialog-title h3 {margin:0;font:400 25px/1.2 var(--font-subtitle)}
+.year-dialog label {display:grid;gap:4px;font-size:13px;color:var(--muted);margin:7px 0}
+.year-dialog input:not([type=checkbox]),.year-dialog select {min-width:0;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px}
+.edit-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.year-dialog .inline-check {display:flex;align-items:center;gap:8px}
+.dialog-actions {display:flex;justify-content:end;gap:8px;margin-top:16px;flex-wrap:wrap}
+#edit-error {color:var(--pink);font-size:13px}
+.picker-list {display:grid;gap:8px;max-height:48dvh;overflow:auto;margin-top:10px}
+.picker-item {width:100%;text-align:left;display:flex;align-items:center;gap:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+.picker-item img {width:36px;height:53px;object-fit:contain}
+.picker-item small {display:block;color:var(--muted)}
+.picker-item.selected {border-color:var(--pink)}
+.empty-year {color:var(--muted);font-size:14px;margin:8px 0;grid-column:1/-1}
+@media(max-width:850px){.pal-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:650px){.velvet-2027 .nav{flex-wrap:wrap;gap:8px}.pal-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 7px}.year-current,.year-challenges,.year-months{grid-template-columns:1fr}.goal-side{text-align:left}.year-bingo-cell{font-size:10px;min-height:108px;padding:5px 2px 15px}.year-bingo-cell .bingo-pic{width:29px;height:40px}.year-bingo-cell small{font-size:8px}.year-chart{gap:2px}.edit-grid{grid-template-columns:1fr}.pal-title{font-size:10px}}
+#outside-pal {margin-top:22px}
+#outside-pal h3 {font-family:var(--font-subtitle);font-weight:400;margin:0 0 12px}
