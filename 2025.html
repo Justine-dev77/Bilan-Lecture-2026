@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mes premières lectures en 2025, l'année où tout a commencé.">
+    <title>Velvet · Bilan lecture 2025</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bilan-2025.css">
+    <link rel="stylesheet" href="css/bingo-2025.css">
+</head>
+<body class="archive-2025">
+<header class="top">
+    <div class="shell nav">
+        <a class="brand" href="#haut" aria-label="Retour en haut">
+            <svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"
+                 aria-hidden="true">
+                <path d="M16 8c-5-4-10-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-3-1-8-1-13 3Zm0 0v20"/>
+                <path d="m22 11 2 3 2-3"/>
+            </svg>
+            <span>Velvet<small>Journal de lecture</small></span>
+        </a>
+        <nav class="archive-years" aria-label="Bilans annuels">
+            <a href="2025.html" aria-current="page">2025</a>
+            <a href="index.html">2026</a>
+            <a href="#bingo">Bingo</a>
+        </nav>
+        <span class="date">Du 12 octobre au 31 décembre 2025</span>
+    </div>
+</header>
+<main id="haut">
+    <section class="hero">
+        <div class="shell">
+            <div>
+                <div class="eyebrow">Mon année littéraire · 2025</div>
+                <h1>L’année où tout <em>a commencé</em></h1>
+                <p class="lede">Moi qui n’étais pas censée aimer lire… quelques romans ont suffi à me donner envie de
+                    tourner les pages encore et encore.</p>
+            </div>
+            <div class="hero-stats" id="archive-stats" aria-label="Statistiques de lecture"></div>
+        </div>
+    </section>
+    <div class="shell main">
+        <section class="section" id="coups-de-coeur">
+            <div class="section-head">
+                <div><h2>Mes premiers coups de cœur</h2></div>
+            </div>
+            <div class="favorites" id="archive-favorites"></div>
+        </section>
+        <section class="section" id="lectures">
+            <div class="section-head">
+                <div><h2>Mes premières lectures</h2>
+                    <p>Les romans que j’ai terminés en 2025, dans l’ordre chronologique.</p></div>
+            </div>
+            <div class="archive-months" id="archive-months"></div>
+        </section>
+        <section class="section" id="bingo">
+            <div class="section-head">
+                <div>
+                    <h2>My First Reading Bingo 2025</h2>
+                    <p>Les premiers souvenirs de ma vie de lectrice.</p>
+                </div>
+            </div>
+            <div class="bingo-toolbar">
+                <span id="bingo-progress" aria-live="polite">0 / 9 cases validées</span>
+                <div class="bingo-actions">
+                    <button type="button" class="bingo-btn" id="bingo-export">Télécharger l’image</button>
+                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-print">Imprimer / PDF</button>
+                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-save" hidden>Exporter mes choix
+                        JSON
+                    </button>
+                </div>
+            </div>
+            <p class="bingo-hint" id="bingo-hint" hidden>Choisis un livre en cliquant sur une case. Un même livre peut
+                valider plusieurs défis.</p>
+            <p class="bingo-message" id="bingo-message" role="status"></p>
+            <div class="bingo-scroll">
+                <article class="bingo-board" aria-label="Bingo lecture 2025">
+                    <header class="bingo-header">
+                        <p>MES PREMIERS PAS DE LECTRICE · 2025</p>
+                        <h3>My First Reading <span>BINGO</span></h3>
+                        <div class="bingo-ornament" aria-hidden="true"><span></span>♡<span></span></div>
+                    </header>
+                    <div class="bingo-grid" id="bingo-grid"></div>
+                    <footer class="bingo-footer">
+                        <strong id="bingo-board-count">Mes cases validées : 0 / 9</strong>
+                        <small>Justine’s Reading Memories · 2025</small>
+                    </footer>
+                </article>
+            </div>
+            <dialog class="bingo-dialog" id="bingo-picker">
+                <div class="bingo-dialog-head">
+                    <div><p class="bingo-dialog-kicker">Choisir un tampon</p>
+                        <h3 id="bingo-picker-title"></h3></div>
+                    <button type="button" id="bingo-close" class="bingo-close" aria-label="Fermer">×</button>
+                </div>
+                <label for="bingo-search" class="bingo-search-label">Rechercher un livre</label>
+                <input type="search" id="bingo-search" placeholder="Titre ou autrice">
+                <p id="bingo-picker-note" class="bingo-picker-note"></p>
+                <div id="bingo-options" class="bingo-options"></div>
+                <div class="bingo-dialog-footer">
+                    <button type="button" id="bingo-remove" class="bingo-btn bingo-secondary">Retirer le tampon</button>
+                </div>
+            </dialog>
+        </section>
+        <section class="reading-anecdote">
+            <h3>La petite histoire…</h3>
+
+            <p>
+                Et dire que toute cette aventure a commencé
+                parce que je me suis trompée de titre…
+                The Devil’s Sons n’était pas le livre que je cherchais,
+                mais c’est finalement celui qui m’a donné goût à la lecture.
+                Certainement la plus belle erreur que j’ai faite
+                (un peu moins pour mon compte bancaire !).
+            </p>
+        </section>
+        <section class="section">
+            <div class="panel archive-transition">
+                <div><h3>Et l’aventure continue en 2026…</h3>
+                    <p>Les Somber Jann — Saison 1, commencé le 29 décembre 2025 et terminé le 5 janvier 2026, ouvre le
+                        bilan suivant.</p></div>
+                <a class="archive-next" href="index.html">Mon bilan 2026 →</a>
+            </div>
+        </section>
+        <p class="method">Bilan d’après les lectures enregistrées. Les livres sont comptabilisés selon leur date de
+            fin.</p>
+        <p id="archive-error" role="status"></p>
+    </div>
+</main>
+<footer class="footer">
+    <div class="shell"><span>Velvet · Bilan lecture 2025</span><span>Du 12 octobre au 31 décembre 2025</span></div>
+</footer>
+<script src="js/bingo-2025.js"></script>
+<script src="js/bilan-2025.js"></script>
+</body>
+</html>

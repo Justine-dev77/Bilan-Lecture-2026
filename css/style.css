@@ -9,7 +9,7 @@
   --panel2:#231b25;
   --border:#362a37;
   --ink:#f7edf0;
-  --muted:#b7a9b4;
+  --muted: #f1eef1;
   --pink:#e8a4c0;
   --deep:#98546f;
   --gold:#e5bc9b;
@@ -520,11 +520,33 @@ button:hover {
   margin:0 0 14px
 }
 
+/* Lecture chronologique : de haut en bas, puis colonne suivante. */
 .months {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-  align-items:start
+  display:block;
+  columns:2;
+  column-gap:16px;
+}
+
+.months > .month {
+  display:inline-block;
+  vertical-align:top;
+  width:100%;
+  break-inside:avoid;
+  margin:0 0 16px;
+}
+
+.months.single-month {
+  columns:1;
+}
+
+.months > .empty {
+  column-span:all;
+}
+
+@media (max-width:650px) {
+  .months {
+    columns:1;
+  }
 }
 
 .month {
@@ -619,6 +641,11 @@ button:hover {
   margin:18px 0 0;
   padding:0;
   list-style:none
+}
+
+.records .record-leading {
+  color: var(--pink);
+  font-weight: 700;
 }
 
 .records li {
@@ -809,7 +836,7 @@ button:hover {
   .fav h3 {
     font-size:16px
   }
-  .months,.end-grid {
+  .end-grid {
     grid-template-columns:1fr
   }
   .controls input {
@@ -975,31 +1002,6 @@ button:hover {
   }
   .book-title {
     font-size:14px
-  }
-}
-
-/* Grille en cascade : les cartes occupent leur hauteur réelle. */
-.months.masonry-active {
-  grid-auto-rows:1px;
-  row-gap:0;
-  column-gap:16px;
-  align-items:start
-}
-
-.months.masonry-active .month {
-  min-width:0;
-  align-self:start;
-  margin:0
-}
-
-.months.single-month {
-  grid-template-columns:1fr
-}
-
-@media(max-width:650px) {
-  .months.masonry-active {
-    grid-auto-rows:auto;
-    row-gap:16px
   }
 }
 

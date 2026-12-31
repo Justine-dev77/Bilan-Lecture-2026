@@ -1,161 +1,201 @@
 <!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description"
-          content="Mon année de lecture 2026 : statistiques, coups de cœur et lectures mois par mois.">
-    <title>Velvet · Bilan lecture 2026</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/bingo.css">
-</head>
-<body>
-<header class="top">
-    <div class="shell nav"><a class="brand" href="#haut" aria-label="Retour en haut">
-        <svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M16 8c-5-4-10-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-3-1-8-1-13 3Zm0 0v20"/>
-            <path d="m22 11 2 3 2-3"/>
-        </svg>
-        <span>Velvet<small>Journal de lecture</small></span></a>
-        <nav class="links" aria-label="Navigation"><a href="#statistiques">Statistiques</a><a href="#coups-de-coeur">Coups
-            de cœur</a><a href="#lectures">Lectures</a><a href="#bingo">Bingo</a></nav>
-        <span class="date">Du 1er janvier au 31 décembre 2026</span></div>
-</header>
-<main id="haut">
-    <section class="hero">
-        <div class="shell">
-            <div>
-                <div class="eyebrow">Mon année littéraire · 2026</div>
-                <h1>Bilan <em>lecture</em></h1>
-                <p class="lede">
-                    Une année à tourner les pages, à explorer les ténèbres,
-                    à vibrer pour des histoires et à m'attacher à des
-                    personnages que j'aimerais voir exister dans la vraie vie... ou pas !
-                </p>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description"
+            content="Mon année de lecture 2026 : statistiques, coups de cœur et lectures mois par mois.">
+        <title>Velvet · Bilan lecture 2026</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/bingo.css">
+    </head>
+    <body>
+        <header class="top">
+            <div class="shell nav">
+                <a class="brand" href="#haut" aria-label="Retour en haut">
+                    <svg width="35" height="35" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M16 8c-5-4-10-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-3-1-8-1-13 3Zm0 0v20"/>
+                        <path d="m22 11 2 3 2-3"/>
+                    </svg>
+                    <span>Velvet<small>Journal de lecture</small></span>
+                </a>
+                <nav class="links" aria-label="Navigation">
+                    <a href="#statistiques">Statistiques</a>
+                    <a href="#coups-de-coeur">Coups de cœur</a>
+                    <a href="#lectures">Lectures</a>
+                    <a href="#bingo">Bingo</a>
+                    <a href="2025.html">Bilan 2025</a>
+                </nav>
+                <span class="date">Du 1er janvier au 31 décembre 2026</span>
             </div>
-            <div class="hero-stats" id="hero-stats"></div>
-        </div>
-    </section>
-    <div class="shell main">
-        <section class="section" id="statistiques">
-            <div class="section-head">
-                <div><h2>Une année en chiffres</h2>
-                    <p>Mes lectures terminées et mon rythme de lecture.</p></div>
-            </div>
-            <div class="stats" id="secondary"></div>
-        </section>
-        <section class="section two" aria-label="Graphiques">
-            <article class="panel">
-                <div class="panel-head"><h3>Au fil des mois</h3>
-                    <div class="seg" role="group" aria-label="Unité du graphique">
-                        <button id="mode-books" class="active" aria-pressed="true">Livres</button>
-                        <button id="mode-pages" aria-pressed="false">Pages</button>
+        </header>
+        <main id="haut">
+            <section class="hero">
+                <div class="shell">
+                    <div>
+                        <div class="eyebrow">Mon année littéraire · 2026</div>
+                        <h1>Bilan <em>lecture</em></h1>
+                        <p class="lede">
+                            Une année à tourner les pages, à explorer les ténèbres,
+                            à vibrer pour des histoires et à m'attacher à des
+                            personnages que j'aimerais voir exister dans la vraie vie... ou pas !
+                        </p>
                     </div>
+                    <div class="hero-stats" id="hero-stats"></div>
                 </div>
-                <div class="chart" id="chart"></div>
-                <p class="chart-note" id="chart-note"></p></article>
-            <article class="panel">
-                <div class="panel-head"><h3>Mes notes</h3><span id="rating-avg"></span></div>
-                <div class="rating-bars" id="ratings"></div>
-                <p class="insight" id="insight"></p></article>
-        </section>
-        <section class="section" id="coups-de-coeur">
-            <div class="section-head">
-                <div><h2>Mes coups de cœur</h2>
-                    <p>Les histoires qui m'ont le plus marquée.</p></div>
-                <span class="eyebrow" id="fav-count"></span></div>
-            <div class="favorites" id="favorites"></div>
-        </section>
-        <section class="section" id="lectures">
-            <div class="section-head">
-                <div><h2>Mes lectures, mois par mois</h2>
-                    <p>Les titres, mes notes et le nombre de pages.</p></div>
+            </section>
+            <div class="shell main">
+                <section class="section" id="statistiques">
+                    <div class="section-head">
+                        <div>
+                            <h2>Une année en chiffres</h2>
+                            <p>Mes lectures terminées et mon rythme de lecture.</p>
+                        </div>
+                    </div>
+                    <div class="stats" id="secondary"></div>
+                </section>
+                <section class="section two" aria-label="Graphiques">
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Au fil des mois</h3>
+                            <div class="seg" role="group" aria-label="Unité du graphique">
+                                <button id="mode-books" class="active" aria-pressed="true">Livres</button>
+                                <button id="mode-pages" aria-pressed="false">Pages</button>
+                            </div>
+                        </div>
+                        <div class="chart" id="chart"></div>
+                        <p class="chart-note" id="chart-note"></p>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-head">
+                            <h3>Mes notes</h3>
+                            <span id="rating-avg"></span>
+                        </div>
+                        <div class="rating-bars" id="ratings"></div>
+                        <p class="insight" id="insight"></p>
+                    </article>
+                </section>
+                <section class="section" id="coups-de-coeur">
+                    <div class="section-head">
+                        <div>
+                            <h2>Mes coups de cœur</h2>
+                            <p>Les histoires qui m'ont le plus marquée.</p>
+                        </div>
+                        <span class="eyebrow" id="fav-count"></span>
+                    </div>
+                    <div class="favorites" id="favorites"></div>
+                </section>
+                <section class="section" id="lectures">
+                    <div class="section-head">
+                        <div>
+                            <h2>Mes lectures, mois par mois</h2>
+                            <p>Les titres, mes notes et le nombre de pages.</p>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <input type="search" id="search" placeholder="Rechercher un livre…"
+                            aria-label="Rechercher un livre"><select id="month-filter"
+                            aria-label="Filtrer par mois">
+                            <option value="">Tous les mois</option>
+                        </select>
+                        <select id="rating-filter" aria-label="Filtrer par note">
+                            <option value="">Toutes les notes</option>
+                            <option value="fav">Coups de cœur</option>
+                            <option value="5">5/5</option>
+                            <option value="4.5">4,5/5</option>
+                            <option value="4">4/5</option>
+                            <option value="3.5">3,5/5</option>
+                            <option value="3">3/5</option>
+                            <option value="2">2/5</option>
+                            <option value="dnf">DNF</option>
+                        </select>
+                        <select id="format-filter" aria-label="Filtrer par format">
+                            <option value="">Tous les formats</option>
+                            <option value="papier">Papier</option>
+                            <option value="ebook">Ebook</option>
+                        </select>
+                        <button id="reset">Réinitialiser</button>
+                    </div>
+                    <p class="list-info" id="list-info" aria-live="polite"></p>
+                    <div class="months" id="months"></div>
+                </section>
+                <section class="section end-grid">
+                    <article class="panel">
+                        <h3>Mes petits records</h3>
+                        <ul class="records" id="records"></ul>
+                    </article>
+                    <article class="panel">
+                        <h3>À poursuivre en 2027</h3>
+                        <div id="current-readings"></div>
+                        <p class="method">Ces livres ne sont pas inclus dans le bilan des lectures terminées.</p>
+                    </article>
+                </section>
+                <section class="section" id="bingo" aria-labelledby="bingo-heading">
+                    <div class="section-head">
+                        <div>
+                            <h2 id="bingo-heading">My Reading Bingo 2026</h2>
+                            <p>Un souvenir de mon année de lecture, une couverture à la fois.</p>
+                        </div>
+                    </div>
+                    <div class="bingo-toolbar">
+                        <span id="bingo-progress" aria-live="polite">0 / 25 cases validées</span>
+                        <div class="bingo-actions">
+                            <button type="button" class="bingo-btn" id="bingo-export">Télécharger l’image</button>
+                            <button type="button" class="bingo-btn bingo-secondary" id="bingo-print">Imprimer / PDF</button>
+                            <button type="button" class="bingo-btn bingo-secondary" id="bingo-save">Exporter mes choix JSON
+                            </button>
+                        </div>
+                    </div>
+                    <p class="bingo-hint">Clique sur une case pour choisir le livre qui l'illustre. Un même livre peut être
+                        utilisé plusieurs fois.</p>
+                    <p id="bingo-message" class="bingo-message" role="status"></p>
+                    <div class="bingo-scroll" tabindex="0" aria-label="Grille de bingo, défilement horizontal si nécessaire">
+                        <article class="bingo-board" id="bingo-board" aria-label="My Reading Bingo 2026">
+                            <header class="bingo-header">
+                                <p>DÉFI LECTURE · 2026</p>
+                                <h3>My Reading <span>BINGO</span></h3>
+                                <div class="bingo-ornament" aria-hidden="true"><span></span>♥<span></span>
+                                </div>
+                            </header>
+                            <div class="bingo-grid" id="bingo-grid"></div>
+                            <footer class="bingo-footer">
+                                <p>365 jours de découvertes et d’obsessions littéraires</p>
+                                <strong id="bingo-board-count">Mes cases validées : 0 / 25</strong>
+                                <small>Justine’s Reading Memories · 2026</small>
+                            </footer>
+                        </article>
+                    </div>
+                    <dialog id="bingo-picker" class="bingo-dialog" aria-labelledby="bingo-picker-title">
+                        <div class="bingo-dialog-head">
+                            <div>
+                                <p class="bingo-dialog-kicker">Choisir un livre</p>
+                                <h3 id="bingo-picker-title"></h3>
+                            </div>
+                            <button type="button" id="bingo-close" class="bingo-close" aria-label="Fermer">×</button>
+                        </div>
+                        <label for="bingo-search" class="bingo-search-label">Rechercher parmi mes lectures 2026</label>
+                        <input type="search" id="bingo-search" placeholder="Titre ou auteur…" autocomplete="off">
+                        <p id="bingo-picker-note" class="bingo-picker-note"></p>
+                        <div id="bingo-options" class="bingo-options"></div>
+                        <div class="bingo-dialog-footer">
+                            <button type="button" class="bingo-btn bingo-secondary" id="bingo-remove">Retirer le livre de cette
+                                case
+                            </button>
+                        </div>
+                    </dialog>
+                </section>
+                <p class="method">Méthode : les pages complètes de chaque livre terminé sont attribuées à son mois de fin de
+                    lecture. Les 334 pages du DNF sont incluses uniquement dans le total avec abandon. Les lectures en cours
+                    sont exclues des calculs. Bilan définitif de l’année 2026.</p>
             </div>
-            <div class="controls"><input type="search" id="search" placeholder="Rechercher un livre…"
-                                         aria-label="Rechercher un livre"><select id="month-filter"
-                                                                                  aria-label="Filtrer par mois">
-                <option value="">Tous les mois</option>
-            </select><select id="rating-filter" aria-label="Filtrer par note">
-                <option value="">Toutes les notes</option>
-                <option value="fav">Coups de cœur</option>
-                <option value="5">5/5</option>
-                <option value="4.5">4,5/5</option>
-                <option value="4">4/5</option>
-                <option value="3.5">3,5/5</option>
-                <option value="3">3/5</option>
-                <option value="2">2/5</option>
-                <option value="dnf">DNF</option>
-            </select><select id="format-filter" aria-label="Filtrer par format">
-                <option value="">Tous les formats</option>
-                <option value="papier">Papier</option>
-                <option value="ebook">Ebook</option>
-            </select>
-                <button id="reset">Réinitialiser</button>
+        </main>
+        <footer class="footer">
+            <div class="shell">
+                <span>Velvet · Bilan lecture 2026</span>
+                <span>Du 1er janvier au 31 décembre 2026</span>
             </div>
-            <p class="list-info" id="list-info" aria-live="polite"></p>
-            <div class="months" id="months"></div>
-        </section>
-        <section class="section end-grid">
-            <article class="panel"><h3>Mes petits records</h3>
-                <ul class="records" id="records"></ul>
-            </article>
-            <article class="panel"><h3>À poursuivre en 2027</h3>
-                <div id="current-readings"></div>
-                <p class="method">Ces livres ne sont pas inclus dans le bilan des lectures terminées.</p></article>
-        </section>
-        <section class="section" id="bingo" aria-labelledby="bingo-heading">
-            <div class="section-head">
-                <div><h2 id="bingo-heading">My Reading Bingo 2026</h2>
-                    <p>Un souvenir de mon année de lecture, une couverture à la fois.</p></div>
-            </div>
-            <div class="bingo-toolbar">
-                <span id="bingo-progress" aria-live="polite">0 / 25 cases validées</span>
-                <div class="bingo-actions">
-                    <button type="button" class="bingo-btn" id="bingo-export">Télécharger l’image</button>
-                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-print">Imprimer / PDF</button>
-                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-save">Exporter mes choix JSON</button>
-                </div>
-            </div>
-            <p class="bingo-hint">Clique sur une case pour choisir le livre qui l'illustre. Un même livre peut être utilisé plusieurs fois.</p>
-            <p id="bingo-message" class="bingo-message" role="status"></p>
-            <div class="bingo-scroll" tabindex="0" aria-label="Grille de bingo, défilement horizontal si nécessaire">
-                <article class="bingo-board" id="bingo-board" aria-label="My Reading Bingo 2026">
-                    <header class="bingo-header">
-                        <p>DÉFI LECTURE · 2026</p>
-                        <h3>My Reading <span>BINGO</span></h3>
-                        <div class="bingo-ornament" aria-hidden="true"><span></span>♥<span></span></div>
-                    </header>
-                    <div class="bingo-grid" id="bingo-grid"></div>
-                    <footer class="bingo-footer">
-                        <p>365 jours de découvertes et d’obsessions littéraires</p>
-                        <strong id="bingo-board-count">Mes cases validées : 0 / 25</strong>
-                        <small>Justine’s Reading Memories · 2026</small>
-                    </footer>
-                </article>
-            </div>
-            <dialog id="bingo-picker" class="bingo-dialog" aria-labelledby="bingo-picker-title">
-                <div class="bingo-dialog-head">
-                    <div><p class="bingo-dialog-kicker">Choisir un livre</p><h3 id="bingo-picker-title"></h3></div>
-                    <button type="button" id="bingo-close" class="bingo-close" aria-label="Fermer">×</button>
-                </div>
-                <label for="bingo-search" class="bingo-search-label">Rechercher parmi mes lectures 2026</label>
-                <input type="search" id="bingo-search" placeholder="Titre ou auteur…" autocomplete="off">
-                <p id="bingo-picker-note" class="bingo-picker-note"></p>
-                <div id="bingo-options" class="bingo-options"></div>
-                <div class="bingo-dialog-footer">
-                    <button type="button" class="bingo-btn bingo-secondary" id="bingo-remove">Retirer le livre de cette case</button>
-                </div>
-            </dialog>
-        </section>
-        <p class="method">Méthode : les pages complètes de chaque livre terminé sont attribuées à son mois de fin de
-            lecture. Les 334 pages du DNF sont incluses uniquement dans le total avec abandon. Les lectures en cours
-            sont exclues des calculs. Bilan définitif de l’année 2026.</p>
-    </div>
-</main>
-<footer class="footer">
-    <div class="shell"><span>Velvet · Bilan lecture 2026</span><span>Du 1er janvier au 31 décembre 2026</span></div>
-</footer>
-<script src="js/bingo.js"></script>
-<script src="js/script.js"></script>
-</body>
+        </footer>
+        <script src="js/bingo.js"></script>
+        <script src="js/script.js"></script>
+    </body>
 </html>

@@ -50,7 +50,15 @@ async function init() {
         books: finished.filter(b => b.month === i + 1).length,
         pages: sum(books.filter(b => b.month === i + 1))
     }));
-    const busiest = monthData.reduce((best, m) => m.books > best.books ? m : best);
+    const busiest = monthData.reduce((best, m) =>
+        m.books > best.books ||
+        (m.books === best.books && m.pages > best.pages)
+            ? m : best
+    );
+
+    const busiestMonths = monthData
+        .filter(m => m.books === busiest.books)
+        .sort((a, b) => b.pages - a.pages);
     const bestRated = months.map((name, i) => ({
         name,
         items: finished.filter(b => b.month === i + 1)
@@ -60,7 +68,7 @@ async function init() {
         const max = Math.max(...monthData.map(m => m[mode]));
         const sel = $('month-filter').value;
         $('chart').innerHTML = monthData.map((m, i) => `<button class="bar-btn ${m[mode] === max ? 'record' : ''} ${sel === String(i + 1) ? 'selected' : ''}" data-month="${i + 1}" aria-label="${m.name} : ${fmt(m[mode])} ${mode === 'books' ? (m.books === 1 ? 'livre' : 'livres') : 'pages'} — filtrer les lectures"><span class="value">${fmt(m[mode])}</span><span class="bar" style="height:${m[mode] / max * 75}%"></span><span>${abbr[i]}</span></button>`).join('');
-        $('chart-note').textContent = mode === 'books' ? busiest.name + ' : le mois le plus productif, avec ' + busiest.books + ' livres terminés. Sélectionne un mois pour voir ses lectures.' : (dnfs.length === 1 ? months[dnfs[0].month - 1] + ' inclut les ' + fmt(dnfs[0].pages) + ' pages du DNF. ' : dnfs.length ? fmt(sum(dnfs)) + ' pages de DNF incluses. ' : '') + 'Sélectionne un mois pour voir ses lectures.';
+        $('chart-note').textContent = mode === 'books' ? (busiestMonths.length > 1 ? busiestMonths.map(m => m.name).join(' et ') + ' : ' + busiest.books + ' livres terminés chacun. ' + busiest.name + ' arrive en tête en nombre de pages.' : busiest.name + ' : le mois le plus productif, avec ' + busiest.books + ' livres terminés.') + ' Sélectionne un mois pour voir ses lectures.' : (dnfs.length === 1 ? months[dnfs[0].month - 1] + ' inclut les ' + fmt(dnfs[0].pages) + ' pages du DNF. ' : dnfs.length ? fmt(sum(dnfs)) + ' pages de DNF incluses. ' : '') + 'Sélectionne un mois pour voir ses lectures.';
         $('mode-books').classList.toggle('active', mode === 'books');
         $('mode-books').setAttribute('aria-pressed', mode === 'books');
         $('mode-pages').classList.toggle('active', mode === 'pages');
@@ -93,25 +101,17 @@ async function init() {
 
     function layoutMasonry() {
         const cards = [...monthlyGrid.querySelectorAll('.month')];
-        const desktop = window.matchMedia('(min-width:651px)').matches;
+
         monthlyGrid.classList.remove('masonry-active');
-        monthlyGrid.classList.toggle('single-month', cards.length === 1);
+        monthlyGrid.classList.toggle(
+            'single-month',
+            cards.length === 1
+        );
+
         for (const card of cards) {
             card.style.gridColumn = '';
             card.style.gridRow = '';
         }
-        if (!desktop || cards.length < 2) return;
-        // On positionne chaque mois dans la colonne qui se termine le plus haut.
-        // L'ordre du document reste chronologique, même lorsque les hauteurs diffèrent.
-        const heights = cards.map(card => Math.ceil(card.getBoundingClientRect().height));
-        monthlyGrid.classList.add('masonry-active');
-        const next = [1, 1];
-        cards.forEach((card, i) => {
-            const col = next[0] <= next[1] ? 0 : 1;
-            card.style.gridColumn = String(col + 1);
-            card.style.gridRow = next[col] + ' / span ' + heights[i];
-            next[col] += heights[i] + 16;
-        });
     }
 
     let lastMasonryWidth = -1, masonryFrame = 0;
@@ -156,14 +156,30 @@ async function init() {
     });
     const longest = [...finished].sort((a, b) => b.pages - a.pages)[0],
         shortest = [...finished].sort((a, b) => a.pages - b.pages)[0];
-    $('records').innerHTML = [['Le plus long', longest.title + ' · ' + longest.pages + ' p.'], ['Le plus court', shortest.title + ' · ' + shortest.pages + ' p.'], ['Mois le plus productif', busiest.name + ' · ' + busiest.books + ' livres / ' + fmt(busiest.pages).replace(/\u202f/g, ' ') + ' p.'], ['Mois le mieux noté', bestRated.name + ' · ' + fmt(avg(bestRated.items), 2) + '/5'], ['Saga coup de cœur', 'Les Somber Jann'], ['Autrice incontournable', 'Cynthia Havendean · 5 coups de cœur'], ['Plus grosse déception', ([...finished].sort((a, b) => a.rating - b.rating)[0].title + ' · ' + fmt(Math.min(...finished.map(b => b.rating)), 1) + '/5')]].map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+    const productiveMonthsHTML = busiestMonths.map((m, i) => {
+        const line = esc(m.name + ' · ' + m.books + ' livres / ' + fmt(m.pages) + ' p.');
+        return i === 0 ? '<strong class="record-leading">' + line + '</strong>' : line;
+    }).join('<br>');
+    const recordRows = [
+        ['Le plus long', esc(longest.title + ' · ' + longest.pages + ' p.')],
+        ['Le plus court', esc(shortest.title + ' · ' + shortest.pages + ' p.')],
+        [busiestMonths.length > 1 ? 'Mois les plus productifs' : 'Mois le plus productif', productiveMonthsHTML],
+        ['Mois le mieux noté', esc(bestRated.name + ' · ' + fmt(avg(bestRated.items), 2) + '/5')],
+        ['Saga coup de cœur', esc('Les Somber Jann')],
+        ['Autrice incontournable', esc('Cynthia Havendean · 5 coups de cœur')],
+        ['Plus grosse déception', esc([...finished].sort((a, b) => a.rating - b.rating)[0].title
+            + ' · ' + fmt(Math.min(...finished.map(b => b.rating)), 1) + '/5')]
+    ];
+    $('records').innerHTML = recordRows.map(([label, valueHTML]) =>
+        `<li><span>${esc(label)}</span><span>${valueHTML}</span></li>`
+    ).join('');
     $('current-readings').innerHTML = current.map((b, i) => {
-    const total = b.pages;
-    const known = Number.isFinite(b.pagesRead) && total > 0;
-    const read = known ? Math.max(0, Math.min(b.pagesRead, total)) : 0;
-    const percent = known ? Math.round(read / total * 100) : 0;
+        const total = b.pages;
+        const known = Number.isFinite(b.pagesRead) && total > 0;
+        const read = known ? Math.max(0, Math.min(b.pagesRead, total)) : 0;
+        const percent = known ? Math.round(read / total * 100) : 0;
 
-    return `
+        return `
         <div class="reading">
             <span id="current-cover-${i + 1}">
                 ${coverHtml(b.title)}
@@ -190,7 +206,7 @@ async function init() {
             </div>
         </div>
     `;
-}).join('');
+    }).join('');
     render();
     if (typeof window.initReadingBingo === 'function') {
         window.initReadingBingo(books).catch(error => {
