@@ -360,23 +360,25 @@
       "format": "Broché",
       "favorite": false,
       "cover": "https://m.media-amazon.com/images/I/81-xrf80qdL._SL1500_.jpg"
-    }
-  ],
-  "current": [
+    },
     {
+      "month": 12,
       "title": "Mindf*ck série — Tous les mensonges",
       "author": "S.T. ABBY",
       "pages": 320,
-      "pagesRead": 182,
-      "detail": "Tome 4",
+      "rating": 5,
+      "format": "Poche",
+      "favorite": true,
       "cover": "https://m.media-amazon.com/images/I/81Jv72XKeUL._SL1500_.jpg"
-    },
+    }
+  ],
+  "current": [
     {
       "title": "L'Antre des Vipères",
       "author": "K. A. Knight",
       "pages": 602,
       "pagesRead": 98,
-      "cover": "https://m.media-amazon.com/images/I/71JUNskhPYL._SL1203_.jpg"
+      "cover": "https://m.media-amazon.com/images/I/71JUNskhPYL._SL1200_.jpg"
     }
   ]
 }
